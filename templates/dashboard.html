@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Home Energy Management Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/chart.js@3.7.0/dist/chart.min.css" rel="stylesheet">
+    <style>
+        .metric-card {
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .metric-value {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        .metric-label {
+            color: #666;
+            font-size: 1rem;
+        }
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin-bottom: 20px;
+        }
+        .log-container {
+            height: 300px;
+            overflow-y: auto;
+            background-color: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: monospace;
+        }
+        .log-entry {
+            margin-bottom: 5px;
+            padding: 5px;
+            border-bottom: 1px solid #dee2e6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid py-4">
+        <h1 class="text-center mb-4">Smart Home Energy Management Dashboard</h1>
+        
+        <!-- Training Controls -->
+        <div class="row mb-4">
+            <div class="col-12 text-center">
+                <button id="start-training" class="btn btn-primary me-2">Start Training</button>
+                <button id="stop-training" class="btn btn-danger">Stop Training</button>
+            </div>
+        </div>
+
+        <!-- Real-time Metrics -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="metric-card bg-light">
+                    <div class="metric-value" id="reward-value">-</div>
+                    <div class="metric-label">Reward</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="metric-card bg-light">
+                    <div class="metric-value" id="cost-value">-</div>
+                    <div class="metric-label">Cost</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="metric-card bg-light">
+                    <div class="metric-value" id="comfort-value">-</div>
+                    <div class="metric-label">Comfort</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="metric-card bg-light">
+                    <div class="metric-value" id="efficiency-value">-</div>
+                    <div class="metric-label">Efficiency</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts and Logs -->
+        <div class="row">
+            <div class="col-md-8">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Reward History</h5>
+                                <div class="chart-container">
+                                    <canvas id="reward-chart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Cost History</h5>
+                                <div class="chart-container">
+                                    <canvas id="cost-chart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Comfort History</h5>
+                                <div class="chart-container">
+                                    <canvas id="comfort-chart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Efficiency History</h5>
+                                <div class="chart-container">
+                                    <canvas id="efficiency-chart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Training Logs</h5>
+                        <div class="log-container" id="log-container"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.0/dist/chart.min.js"></script>
+    <script>
+        // Initialize charts with empty data
+        const charts = {
+            reward: new Chart(document.getElementById('reward-chart'), {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: 'Reward',
+                        data: [],
+                        borderColor: 'rgb(75, 192, 192)',
+                        tension: 0.1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            }),
+            cost: new Chart(document.getElementById('cost-chart'), {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: 'Cost',
+                        data: [],
+                        borderColor: 'rgb(255, 99, 132)',
+                        tension: 0.1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            }),
+            comfort: new Chart(document.getElementById('comfort-chart'), {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: 'Comfort',
+                        data: [],
+                        borderColor: 'rgb(54, 162, 235)',
+                        tension: 0.1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 1
+                        }
+                    }
+                }
+            }),
+            efficiency: new Chart(document.getElementById('efficiency-chart'), {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: 'Efficiency',
+                        data: [],
+                        borderColor: 'rgb(255, 206, 86)',
+                        tension: 0.1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 1
+                        }
+                    }
+                }
+            })
+        };
+
+        // Update metrics display
+        function updateMetrics(data) {
+            document.getElementById('reward-value').textContent = data.reward.toFixed(2);
+            document.getElementById('cost-value').textContent = data.cost.toFixed(2);
+            document.getElementById('comfort-value').textContent = (data.comfort * 100).toFixed(1) + '%';
+            document.getElementById('efficiency-value').textContent = (data.efficiency * 100).toFixed(1) + '%';
+        }
+
+        // Update charts
+        function updateCharts(history) {
+            if (history.episodes.length === 0) return;
+            
+            charts.reward.data.labels = history.episodes;
+            charts.reward.data.datasets[0].data = history.rewards;
+            charts.reward.update();
+            
+            charts.cost.data.labels = history.episodes;
+            charts.cost.data.datasets[0].data = history.costs;
+            charts.cost.update();
+            
+            charts.comfort.data.labels = history.episodes;
+            charts.comfort.data.datasets[0].data = history.comfort;
+            charts.comfort.update();
+            
+            charts.efficiency.data.labels = history.episodes;
+            charts.efficiency.data.datasets[0].data = history.efficiency;
+            charts.efficiency.update();
+        }
+
+        // Update logs
+        function updateLogs(logs) {
+            const container = document.getElementById('log-container');
+            logs.forEach(log => {
+                const entry = document.createElement('div');
+                entry.className = 'log-entry';
+                entry.textContent = log;
+                container.appendChild(entry);
+            });
+            container.scrollTop = container.scrollHeight;
+        }
+
+        // Fetch data periodically
+        function fetchData() {
+            // Fetch metrics
+            fetch('/api/metrics')
+                .then(response => response.json())
+                .then(data => {
+                    updateMetrics(data);
+                })
+                .catch(error => console.error('Error fetching metrics:', error));
+
+            // Fetch training history
+            fetch('/api/training_history')
+                .then(response => response.json())
+                .then(data => {
+                    updateCharts(data);
+                })
+                .catch(error => console.error('Error fetching training history:', error));
+
+            // Fetch logs
+            fetch('/api/logs')
+                .then(response => response.json())
+                .then(data => {
+                    updateLogs(data);
+                })
+                .catch(error => console.error('Error fetching logs:', error));
+        }
+
+        // Start periodic updates
+        setInterval(fetchData, 1000);
+
+        // Training control buttons
+        document.getElementById('start-training').addEventListener('click', () => {
+            fetch('/api/start_training')
+                .then(response => response.json())
+                .then(data => console.log('Training started:', data))
+                .catch(error => console.error('Error starting training:', error));
+        });
+
+        document.getElementById('stop-training').addEventListener('click', () => {
+            fetch('/api/stop_training')
+                .then(response => response.json())
+                .then(data => console.log('Training stopped:', data))
+                .catch(error => console.error('Error stopping training:', error));
+        });
+
+        // Initial data fetch
+        fetchData();
+    </script>
+</body>
+</html> 

@@ -1,0 +1,71 @@
+2025-04-27 15:53:28,818 - data.data_manager - INFO - Data split into: Train (0), Validation (0), Test (0) samples
+2025-04-27 15:53:28,818 - __main__ - INFO - Training data statistics:
+2025-04-27 15:53:28,818 - __main__ - INFO - {}
+2025-04-27 15:53:28,818 - __main__ - INFO - Validation data statistics:
+2025-04-27 15:53:28,818 - __main__ - INFO - {}
+2025-04-27 15:53:29,452 - agents.ddpg_agent - INFO - Modeller kaydedildi: models/best_model.pt
+2025-04-27 15:53:29,452 - __main__ - INFO - New best model saved at episode 1 with reward: -0.0992
+2025-04-27 15:53:36,390 - agents.ddpg_agent - INFO - Modeller kaydedildi: models/best_model.pt
+2025-04-27 15:53:36,390 - __main__ - INFO - New best model saved at episode 11 with reward: -0.0645
+2025-04-27 15:54:10,629 - agents.ddpg_agent - INFO - Modeller kaydedildi: models/best_model.pt
+2025-04-27 15:54:10,630 - __main__ - INFO - New best model saved at episode 61 with reward: -0.0602
+2025-04-27 15:54:17,406 - agents.ddpg_agent - INFO - Modeller kaydedildi: models/best_model.pt
+2025-04-27 15:54:17,406 - __main__ - INFO - New best model saved at episode 71 with reward: -0.0584
+2025-04-27 15:54:37,349 - agents.ddpg_agent - INFO - Modeller kaydedildi: models/model_episode_100.pt
+2025-04-27 15:54:37,457 - data.data_manager - INFO - Veriler başarıyla kaydedildi: data/training_data_episode_100.xlsx
+2025-04-27 15:54:52,281 - agents.ddpg_agent - INFO - Modeller kaydedildi: models/best_model.pt
+2025-04-27 15:54:52,281 - __main__ - INFO - New best model saved at episode 121 with reward: -0.0582
+2025-04-27 15:55:43,962 - agents.ddpg_agent - INFO - Modeller kaydedildi: models/model_episode_200.pt
+2025-04-27 15:55:43,978 - data.data_manager - INFO - Veriler başarıyla kaydedildi: data/training_data_episode_200.xlsx
+2025-04-27 15:55:51,616 - __main__ - INFO - Early stopping triggered at episode 211
+2025-04-27 15:55:52,169 - agents.ddpg_agent - INFO - Modeller yüklendi: models/best_model.pt
+2025-04-27 15:55:52,187 - __main__ - INFO - Evaluation Episode 1/10
+2025-04-27 15:55:52,188 - __main__ - INFO - Average Reward: -0.06
+2025-04-27 15:55:52,188 - __main__ - INFO - Average Cost: 0.87
+2025-04-27 15:55:52,188 - __main__ - INFO - Average Comfort: 0.37
+2025-04-27 15:55:52,188 - __main__ - INFO - Average Efficiency: 0.72
+2025-04-27 15:55:52,206 - __main__ - INFO - Evaluation Episode 2/10
+2025-04-27 15:55:52,206 - __main__ - INFO - Average Reward: -0.06
+2025-04-27 15:55:52,206 - __main__ - INFO - Average Cost: 0.87
+2025-04-27 15:55:52,206 - __main__ - INFO - Average Comfort: 0.36
+2025-04-27 15:55:52,206 - __main__ - INFO - Average Efficiency: 0.72
+2025-04-27 15:55:52,224 - __main__ - INFO - Evaluation Episode 3/10
+2025-04-27 15:55:52,224 - __main__ - INFO - Average Reward: -0.06
+2025-04-27 15:55:52,224 - __main__ - INFO - Average Cost: 0.88
+2025-04-27 15:55:52,224 - __main__ - INFO - Average Comfort: 0.36
+2025-04-27 15:55:52,224 - __main__ - INFO - Average Efficiency: 0.72
+2025-04-27 15:55:52,242 - __main__ - INFO - Evaluation Episode 4/10
+2025-04-27 15:55:52,242 - __main__ - INFO - Average Reward: -0.06
+2025-04-27 15:55:52,242 - __main__ - INFO - Average Cost: 0.88
+2025-04-27 15:55:52,242 - __main__ - INFO - Average Comfort: 0.36
+2025-04-27 15:55:52,242 - __main__ - INFO - Average Efficiency: 0.72
+2025-04-27 15:55:52,259 - __main__ - INFO - Evaluation Episode 5/10
+2025-04-27 15:55:52,259 - __main__ - INFO - Average Reward: -0.06
+2025-04-27 15:55:52,259 - __main__ - INFO - Average Cost: 0.87
+2025-04-27 15:55:52,259 - __main__ - INFO - Average Comfort: 0.36
+2025-04-27 15:55:52,259 - __main__ - INFO - Average Efficiency: 0.72
+2025-04-27 15:55:52,276 - __main__ - INFO - Evaluation Episode 6/10
+2025-04-27 15:55:52,276 - __main__ - INFO - Average Reward: -0.06
+2025-04-27 15:55:52,276 - __main__ - INFO - Average Cost: 0.87
+2025-04-27 15:55:52,276 - __main__ - INFO - Average Comfort: 0.36
+2025-04-27 15:55:52,276 - __main__ - INFO - Average Efficiency: 0.72
+2025-04-27 15:55:52,293 - __main__ - INFO - Evaluation Episode 7/10
+2025-04-27 15:55:52,294 - __main__ - INFO - Average Reward: -0.06
+2025-04-27 15:55:52,294 - __main__ - INFO - Average Cost: 0.87
+2025-04-27 15:55:52,294 - __main__ - INFO - Average Comfort: 0.37
+2025-04-27 15:55:52,294 - __main__ - INFO - Average Efficiency: 0.72
+2025-04-27 15:55:52,311 - __main__ - INFO - Evaluation Episode 8/10
+2025-04-27 15:55:52,311 - __main__ - INFO - Average Reward: -0.06
+2025-04-27 15:55:52,311 - __main__ - INFO - Average Cost: 0.88
+2025-04-27 15:55:52,311 - __main__ - INFO - Average Comfort: 0.37
+2025-04-27 15:55:52,311 - __main__ - INFO - Average Efficiency: 0.72
+2025-04-27 15:55:52,328 - __main__ - INFO - Evaluation Episode 9/10
+2025-04-27 15:55:52,328 - __main__ - INFO - Average Reward: -0.06
+2025-04-27 15:55:52,328 - __main__ - INFO - Average Cost: 0.87
+2025-04-27 15:55:52,328 - __main__ - INFO - Average Comfort: 0.36
+2025-04-27 15:55:52,328 - __main__ - INFO - Average Efficiency: 0.72
+2025-04-27 15:55:52,345 - __main__ - INFO - Evaluation Episode 10/10
+2025-04-27 15:55:52,345 - __main__ - INFO - Average Reward: -0.06
+2025-04-27 15:55:52,345 - __main__ - INFO - Average Cost: 0.88
+2025-04-27 15:55:52,345 - __main__ - INFO - Average Comfort: 0.36
+2025-04-27 15:55:52,345 - __main__ - INFO - Average Efficiency: 0.72

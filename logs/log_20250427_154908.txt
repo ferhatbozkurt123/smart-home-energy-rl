@@ -1,0 +1,20 @@
+2025-04-27 15:49:22,515 - data.data_manager - INFO - Data split into: Train (0), Validation (0), Test (0) samples
+2025-04-27 15:49:22,515 - __main__ - INFO - Training data statistics:
+2025-04-27 15:49:22,515 - __main__ - INFO - {}
+2025-04-27 15:49:22,515 - __main__ - INFO - Validation data statistics:
+2025-04-27 15:49:22,515 - __main__ - INFO - {}
+2025-04-27 15:49:23,215 - agents.ddpg_agent - INFO - Modeller kaydedildi: models/best_model.pt
+2025-04-27 15:49:23,216 - __main__ - INFO - New best model saved at episode 1 with reward: -0.0992
+2025-04-27 15:49:29,894 - agents.ddpg_agent - INFO - Modeller kaydedildi: models/best_model.pt
+2025-04-27 15:49:29,894 - __main__ - INFO - New best model saved at episode 11 with reward: -0.0645
+2025-04-27 15:50:04,012 - agents.ddpg_agent - INFO - Modeller kaydedildi: models/best_model.pt
+2025-04-27 15:50:04,014 - __main__ - INFO - New best model saved at episode 61 with reward: -0.0602
+2025-04-27 15:50:10,710 - agents.ddpg_agent - INFO - Modeller kaydedildi: models/best_model.pt
+2025-04-27 15:50:10,711 - __main__ - INFO - New best model saved at episode 71 with reward: -0.0584
+2025-04-27 15:50:30,517 - agents.ddpg_agent - INFO - Modeller kaydedildi: models/model_episode_100.pt
+2025-04-27 15:50:30,539 - data.data_manager - ERROR - Veri kaydetme hatası: No module named 'openpyxl'
+2025-04-27 15:50:44,792 - agents.ddpg_agent - INFO - Modeller kaydedildi: models/best_model.pt
+2025-04-27 15:50:44,792 - __main__ - INFO - New best model saved at episode 121 with reward: -0.0582
+2025-04-27 15:51:37,764 - agents.ddpg_agent - INFO - Modeller kaydedildi: models/model_episode_200.pt
+2025-04-27 15:51:37,767 - data.data_manager - ERROR - Veri kaydetme hatası: No module named 'openpyxl'
+2025-04-27 15:51:46,355 - __main__ - INFO - Early stopping triggered at episode 211
