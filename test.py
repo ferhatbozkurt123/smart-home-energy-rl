@@ -30,19 +30,18 @@ def run_simulation(config: Config, model_path: str, num_days: int = 7):
     set_seed(42)
     
     # Initialize environment and agent
-    env = EnergyEnv()
+    env = EnergyEnv(config)
     agent = DDPGAgent(
         state_dim=config.OBSERVATION_SPACE_DIM,
         action_dim=config.ACTION_SPACE_DIM,
-        hidden_dim=config.HIDDEN_DIM,
-        num_layers=config.NUM_LAYERS
+        hidden_dim=config.HIDDEN_DIM
     )
     
     # Load trained model
-    agent.load_model(model_path)
+    agent.load_models(model_path)
     
     # Initialize data manager
-    data_manager = DataManager()
+    data_manager = DataManager(config)
     
     # Simulation metrics
     hourly_consumption = np.zeros(24)
@@ -67,8 +66,8 @@ def run_simulation(config: Config, model_path: str, num_days: int = 7):
             hour = step % 24
             hourly_consumption[hour] += info['total_consumption']
             hourly_costs[hour] += info['cost']
-            hourly_comfort_scores[hour] += info['comfort_score']
-            hourly_efficiency_scores[hour] += info['efficiency_score']
+            hourly_comfort_scores[hour] += info['comfort']
+            hourly_efficiency_scores[hour] += info['efficiency']
             
             # Collect data
             data_manager.collect_energy_data(
@@ -82,7 +81,7 @@ def run_simulation(config: Config, model_path: str, num_days: int = 7):
             )
             data_manager.collect_user_activity(
                 datetime.now(),
-                env.user_active
+                env.user_activity
             )
             
             # Update state
@@ -198,22 +197,21 @@ def test_scenarios(config: Config, model_path: str):
         logger.info(f"\nTesting {scenario_name} scenario...")
         
         # Initialize environment with scenario parameters
-        env = EnergyEnv()
+        env = EnergyEnv(config)
         env.weather_state = {
             'temperature': params['temperature'],
             'humidity': params['humidity'],
             'solar_radiation': params['solar_radiation']
         }
-        env.user_active = params['user_activity']
+        env.user_activity = params['user_activity']
         
         # Initialize agent
         agent = DDPGAgent(
             state_dim=config.OBSERVATION_SPACE_DIM,
             action_dim=config.ACTION_SPACE_DIM,
-            hidden_dim=config.HIDDEN_DIM,
-            num_layers=config.NUM_LAYERS
+            hidden_dim=config.HIDDEN_DIM
         )
-        agent.load_model(model_path)
+        agent.load_models(model_path)
         
         # Run simulation
         total_consumption = 0
@@ -231,8 +229,8 @@ def test_scenarios(config: Config, model_path: str):
             
             total_consumption += info['total_consumption']
             total_cost += info['cost']
-            total_comfort += info['comfort_score']
-            total_efficiency += info['efficiency_score']
+            total_comfort += info['comfort']
+            total_efficiency += info['efficiency']
             steps += 1
             
             state = next_state
@@ -248,7 +246,7 @@ if __name__ == "__main__":
     config = Config()
     
     # Run simulation
-    model_path = os.path.join(config.MODEL_DIR, "model_episode_1000.pt")
+    model_path = os.path.join(config.MODEL_DIR, "best_model.pt")
     run_simulation(config, model_path)
     
     # Test scenarios

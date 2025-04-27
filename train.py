@@ -183,7 +183,7 @@ def train(
                 if val_reward > best_reward:
                     best_reward = val_reward
                     episodes_without_improvement = 0
-                    agent.save_models(os.path.join(config.MODEL_DIR, 'best_model'))
+                    agent.save_models(os.path.join(config.MODEL_DIR, 'best_model.pt'))
                 else:
                     episodes_without_improvement += 1
         
