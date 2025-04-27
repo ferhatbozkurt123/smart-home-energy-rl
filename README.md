@@ -23,7 +23,7 @@ pip install -r requirements.txt
 
 2. Projeyi klonlayın:
 ```bash
-git clone https://github.com/yourusername/smart_home_energy_rl.git
+git clone https://github.com/ferhatbozkurt123/smart-home-energy-rl.git
 cd smart_home_energy_rl
 ```
 
@@ -36,12 +36,23 @@ Modeli eğitmek için:
 python train.py
 ```
 
-### Değerlendirme
+Eğitim sırasında:
+- Model performansı her 10 epizotta bir değerlendirilir
+- En iyi model `models/best_model.pt` olarak kaydedilir
+- Eğitim verileri `data/training_data_episode_X.xlsx` dosyalarına kaydedilir
+- Eğitim grafikleri ve loglar `logs/` dizininde saklanır
 
-Eğitilmiş modeli değerlendirmek için:
+### Test ve Değerlendirme
+
+Eğitilmiş modeli test etmek için:
 ```bash
 python test.py
 ```
+
+Test sonuçları:
+- Simülasyon sonuçları `logs/simulation_results.png` olarak kaydedilir
+- Detaylı test verileri `data/simulation_results.xlsx` dosyasına kaydedilir
+- Test senaryolarının sonuçları `logs/` dizininde loglanır
 
 ## Proje Yapısı
 
@@ -52,41 +63,49 @@ smart_home_energy_rl/
 ├── config/
 │   └── config.py          # Yapılandırma parametreleri
 ├── data/
-│   └── data_manager.py    # Veri yönetimi
+│   ├── data_manager.py    # Veri yönetimi
+│   ├── training_data_*.xlsx  # Eğitim verileri
+│   └── simulation_results.xlsx  # Test sonuçları
 ├── env/
 │   └── energy_env.py      # Enerji yönetimi ortamı
+├── logs/
+│   ├── *.txt             # Eğitim ve test logları
+│   └── *.png             # Performans grafikleri
+├── models/
+│   └── best_model.pt     # En iyi model
 ├── utils/
-│   └── utils.py           # Yardımcı fonksiyonlar
-├── models/                # Eğitilmiş modeller
-├── data/                  # Toplanan veriler
+│   └── utils.py          # Yardımcı fonksiyonlar
 ├── train.py              # Eğitim scripti
 ├── test.py               # Test scripti
 ├── requirements.txt      # Bağımlılıklar
-└── README.md            # Bu dosya
+└── README.md             # Bu dosya
 ```
 
 ## Yapılandırma
 
 `config/config.py` dosyasında aşağıdaki parametreleri ayarlayabilirsiniz:
 
-- Ortam parametreleri
-- Cihaz konfigürasyonları
-- Zaman bazlı fiyatlandırma
+- Ortam parametreleri (sıcaklık aralıkları, zaman dilimleri)
+- Cihaz konfigürasyonları (güç tüketimi, çalışma modları)
+- Zaman bazlı fiyatlandırma (peak/off-peak saatler)
 - Hava durumu parametreleri
-- RL ajan parametreleri
-- Ödül fonksiyonu ağırlıkları
+- RL ajan parametreleri (öğrenme oranı, batch size, vb.)
+- Ödül fonksiyonu ağırlıkları (konfor vs. verimlilik)
 
 ## Sonuçlar
 
 Eğitim ve test sonuçları aşağıdaki metriklerle değerlendirilir:
 
-- Toplam enerji tüketimi
-- Enerji maliyeti
-- Kullanıcı konforu
-- Enerji verimliliği
-- Tepe yük değerleri
+- Toplam enerji tüketimi (kWh)
+- Enerji maliyeti (TL)
+- Kullanıcı konforu (0-100)
+- Enerji verimliliği (%)
+- Tepe yük değerleri (kW)
 
-Sonuçlar grafikler halinde kaydedilir ve detaylı loglar tutulur.
+Tüm sonuçlar:
+- Excel formatında detaylı veri olarak
+- PNG formatında grafikler halinde
+- TXT formatında loglar olarak kaydedilir
 
 ## Katkıda Bulunma
 
@@ -104,4 +123,4 @@ Bu proje MIT lisansı altında lisanslanmıştır. Detaylar için `LICENSE` dosy
 
 Ferhat Bozkurt - ferhatbozkurt@email.com
 
-Proje Linki: [https://github.com/yourusername/smart_home_energy_rl](https://github.com/yourusername/smart_home_energy_rl) 
+Proje Linki: [https://github.com/ferhatbozkurt123/smart-home-energy-rl](https://github.com/ferhatbozkurt123/smart-home-energy-rl) 
