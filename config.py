@@ -1,17 +1,62 @@
 import os
 from typing import Dict, List, Tuple
 import numpy as np
+import torch
+from datetime import datetime
 
 class Config:
     """Configuration class for the energy management environment."""
     
     def __init__(self):
+        # Device configuration
+        self.DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        
         # Environment parameters
         self.MAX_STEPS = 24 * 7  # 1 week of hourly steps
         self.PRICE_PER_KWH = 0.12  # $/kWh
         self.PEAK_HOURS = [17, 18, 19, 20]  # 5 PM - 9 PM
         self.PEAK_PRICE_MULTIPLIER = 1.5
         self.OFF_PEAK_PRICE_MULTIPLIER = 0.8
+        
+        # Price calculation parameters
+        self.PRICE_CALCULATION = {
+            'base_price': self.PRICE_PER_KWH,
+            'price_volatility': 0.2,
+            'demand_sensitivity': 0.3,
+            'weather_sensitivity': 0.1,
+            'time_sensitivity': 0.2
+        }
+        
+        # Tariff periods
+        self.TARIFF_PERIODS = {
+            'peak': {
+                'start': 17,
+                'end': 21,
+                'price': self.PRICE_PER_KWH * self.PEAK_PRICE_MULTIPLIER
+            },
+            'shoulder': {
+                'start': 7,
+                'end': 17,
+                'price': self.PRICE_PER_KWH
+            },
+            'shoulder2': {
+                'start': 21,
+                'end': 23,
+                'price': self.PRICE_PER_KWH
+            },
+            'off_peak': {
+                'start': 23,
+                'end': 7,
+                'price': self.PRICE_PER_KWH * self.OFF_PEAK_PRICE_MULTIPLIER
+            }
+        }
+        
+        self.TARIFF_RATES = {
+            'peak': self.PRICE_PER_KWH * self.PEAK_PRICE_MULTIPLIER,
+            'shoulder': self.PRICE_PER_KWH,
+            'shoulder2': self.PRICE_PER_KWH,
+            'off_peak': self.PRICE_PER_KWH * self.OFF_PEAK_PRICE_MULTIPLIER
+        }
         
         # Weather parameters
         self.MIN_TEMPERATURE = 0  # °C
@@ -33,53 +78,51 @@ class Config:
         # Reward weights
         self.COST_WEIGHT = 0.4
         self.COMFORT_WEIGHT = 0.3
-        self.PEAK_WEIGHT = 0.2
-        self.TASK_WEIGHT = 0.1
-        self.EFFICIENCY_WEIGHT = 0.2
+        self.PEAK_PENALTY_WEIGHT = 1.0
+        self.STABILITY_WEIGHT = 0.8
+        self.TASK_COMPLETION_WEIGHT = 1.0
+        self.ENERGY_BALANCE_WEIGHT = 0.7
+        self.USER_SATISFACTION_WEIGHT = 0.9
+        self.TARIFF_OPTIMIZATION_WEIGHT = 0.6
+        self.APPLIANCE_USAGE_WEIGHT = 0.8
+        self.WEATHER_ADAPTATION_WEIGHT = 0.7
+        self.EFFICIENCY_WEIGHT = 0.9
+        
+        # User preferences
+        self.USER_PREFERENCES = {
+            'temperature': 22.0,  # Preferred temperature in Celsius
+            'humidity': 0.5,  # Preferred humidity level (0-1)
+            'light_level': 0.7,  # Preferred light level (0-1)
+            'noise_level': 0.3,  # Preferred noise level (0-1)
+            'energy_savings': 0.6  # Importance of energy savings (0-1)
+        }
         
         # Appliance configurations
         self.APPLIANCES = {
-            'Air Conditioner': {
-                'min_power': 0.0,  # kW
-                'max_power': 3.5,  # kW
-                'weather_dependency': True,
-                'control_type': 'mode_control',
-                'modes': [0.0, 0.25, 0.5, 0.75, 1.0],
-                'ideal_usage_time': 14,  # 2 PM
-                'comfort_impact': 0.8
+            'hvac': {
+                'power_range': (500, 3500),  # Watts
+                'comfort_impact': 0.8,
+                'priority': 0.9
             },
-            'Electric Heater': {
-                'min_power': 0.0,  # kW
-                'max_power': 2.0,  # kW
-                'weather_dependency': True,
-                'control_type': 'mode_control',
-                'modes': [0.0, 0.25, 0.5, 0.75, 1.0],
-                'ideal_usage_time': 8,  # 8 AM
-                'comfort_impact': 0.8
+            'water_heater': {
+                'power_range': (1000, 4500),
+                'comfort_impact': 0.6,
+                'priority': 0.7
             },
-            'Washing Machine': {
-                'min_power': 0.0,  # kW
-                'max_power': 2.0,  # kW
-                'weather_dependency': False,
-                'control_type': 'schedulable',
-                'ideal_usage_time': 10,  # 10 AM
-                'comfort_impact': 0.4
+            'dishwasher': {
+                'power_range': (1200, 2400),
+                'comfort_impact': 0.4,
+                'priority': 0.5
             },
-            'Dishwasher': {
-                'min_power': 0.0,  # kW
-                'max_power': 1.8,  # kW
-                'weather_dependency': False,
-                'control_type': 'schedulable',
-                'ideal_usage_time': 20,  # 8 PM
-                'comfort_impact': 0.4
+            'washing_machine': {
+                'power_range': (500, 2500),
+                'comfort_impact': 0.3,
+                'priority': 0.4
             },
-            'Lights': {
-                'min_power': 0.0,  # kW
-                'max_power': 0.5,  # kW
-                'weather_dependency': False,
-                'control_type': 'direct_control',
-                'ideal_usage_time': 18,  # 6 PM
-                'comfort_impact': 0.6
+            'dryer': {
+                'power_range': (2000, 4000),
+                'comfort_impact': 0.3,
+                'priority': 0.4
             }
         }
         
@@ -95,6 +138,10 @@ class Config:
         self.SAVE_INTERVAL = 10
         self.TRAIN_SPLIT = 0.7
         self.VAL_SPLIT = 0.15
+        self.VALIDATION_INTERVAL = 10
+        self.WARMUP_STEPS = 1000  # Number of random actions before training starts
+        self.NOISE_STD = 0.2  # Initial exploration noise standard deviation
+        self.HISTORY_WINDOW = 24  # Number of past time steps to include in state
         
         # Model parameters
         self.HIDDEN_DIM = 256
@@ -103,14 +150,15 @@ class Config:
         self.EVAL_EPISODES = 10
         
         # Logging parameters
-        self.LOG_DIR = 'logs'
-        self.MODEL_DIR = 'models'
+        self.BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+        self.MODEL_DIR = os.path.join(self.BASE_DIR, 'models')
+        self.LOG_DIR = os.path.join(self.BASE_DIR, 'logs', datetime.now().strftime('%Y%m%d_%H%M%S'))
         self.DATA_DIR = 'data'
         self.PLOT_DIR = 'plots'
         
         # Create directories
-        os.makedirs(self.LOG_DIR, exist_ok=True)
         os.makedirs(self.MODEL_DIR, exist_ok=True)
+        os.makedirs(self.LOG_DIR, exist_ok=True)
         os.makedirs(self.DATA_DIR, exist_ok=True)
         os.makedirs(self.PLOT_DIR, exist_ok=True)
         
@@ -120,22 +168,25 @@ class Config:
     
     def _calculate_observation_space_dim(self) -> int:
         """Calculate the dimension of the observation space."""
+        # Time
+        num_time = 1
+        
+        # Weather conditions (temperature, humidity)
+        num_weather = 2
+        
+        # Tariff rate
+        num_tariff = 1
+        
+        # User preferences
+        num_preferences = len(self.USER_PREFERENCES)
+        
         # Appliance states
         num_appliances = len(self.APPLIANCES)
         
-        # Weather conditions (temperature, humidity, solar radiation)
-        num_weather = 3
+        # Historical consumption
+        num_history = self.HISTORY_WINDOW
         
-        # Time features (hour, day of week)
-        num_time = 2
-        
-        # User activity
-        num_activity = 1
-        
-        # Total consumption
-        num_consumption = 1
-        
-        return num_appliances + num_weather + num_time + num_activity + num_consumption
+        return num_time + num_weather + num_tariff + num_preferences + num_appliances + num_history
     
     def _calculate_action_space_dim(self) -> int:
         """Calculate the dimension of the action space."""

@@ -32,9 +32,10 @@ def run_simulation(config: Config, model_path: str, num_days: int = 7):
     # Initialize environment and agent
     env = EnergyEnv(config)
     agent = DDPGAgent(
-        state_dim=config.OBSERVATION_SPACE_DIM,
+        state_dim=config.OBSERVATION_SPACE_DIM,  # Use config value
         action_dim=config.ACTION_SPACE_DIM,
-        hidden_dim=config.HIDDEN_DIM
+        hidden_dim=config.HIDDEN_DIM,
+        config=config
     )
     
     # Load trained model
@@ -64,7 +65,7 @@ def run_simulation(config: Config, model_path: str, num_days: int = 7):
             
             # Update metrics
             hour = step % 24
-            hourly_consumption[hour] += info['total_consumption']
+            hourly_consumption[hour] += info['consumption']
             hourly_costs[hour] += info['cost']
             hourly_comfort_scores[hour] += info['comfort']
             hourly_efficiency_scores[hour] += info['efficiency']
@@ -72,7 +73,7 @@ def run_simulation(config: Config, model_path: str, num_days: int = 7):
             # Collect data
             data_manager.collect_energy_data(
                 datetime.now(),
-                info['total_consumption'],
+                info['consumption'],
                 env.appliance_states
             )
             data_manager.collect_weather_data(
@@ -119,30 +120,30 @@ def plot_simulation_results(consumption, costs, comfort_scores, efficiency_score
     # Plot hourly consumption
     plt.subplot(2, 2, 1)
     plt.bar(range(24), consumption)
-    plt.title('Hourly Energy Consumption')
-    plt.xlabel('Hour')
-    plt.ylabel('Average Consumption (W)')
+    plt.title('Saatlik Enerji Tüketimi')
+    plt.xlabel('Saat')
+    plt.ylabel('Ortalama Tüketim (W)')
     
     # Plot hourly costs
     plt.subplot(2, 2, 2)
     plt.bar(range(24), costs)
-    plt.title('Hourly Energy Costs')
-    plt.xlabel('Hour')
-    plt.ylabel('Average Cost')
+    plt.title('Saatlik Enerji Maliyeti')
+    plt.xlabel('Saat')
+    plt.ylabel('Ortalama Maliyet (TL)')
     
     # Plot hourly comfort scores
     plt.subplot(2, 2, 3)
     plt.bar(range(24), comfort_scores)
-    plt.title('Hourly Comfort Scores')
-    plt.xlabel('Hour')
-    plt.ylabel('Average Comfort Score')
+    plt.title('Saatlik Konfor Skoru')
+    plt.xlabel('Saat')
+    plt.ylabel('Ortalama Konfor Skoru')
     
     # Plot hourly efficiency scores
     plt.subplot(2, 2, 4)
     plt.bar(range(24), efficiency_scores)
-    plt.title('Hourly Efficiency Scores')
-    plt.xlabel('Hour')
-    plt.ylabel('Average Efficiency Score')
+    plt.title('Saatlik Verimlilik Skoru')
+    plt.xlabel('Saat')
+    plt.ylabel('Ortalama Verimlilik Skoru')
     
     # Save plot
     plt.tight_layout()
@@ -207,9 +208,10 @@ def test_scenarios(config: Config, model_path: str):
         
         # Initialize agent
         agent = DDPGAgent(
-            state_dim=config.OBSERVATION_SPACE_DIM,
+            state_dim=config.OBSERVATION_SPACE_DIM,  # Use config value
             action_dim=config.ACTION_SPACE_DIM,
-            hidden_dim=config.HIDDEN_DIM
+            hidden_dim=config.HIDDEN_DIM,
+            config=config
         )
         agent.load_models(model_path)
         
@@ -227,7 +229,7 @@ def test_scenarios(config: Config, model_path: str):
             action = agent.select_action(state, add_noise=False)
             next_state, reward, done, info = env.step(action)
             
-            total_consumption += info['total_consumption']
+            total_consumption += info['consumption']
             total_cost += info['cost']
             total_comfort += info['comfort']
             total_efficiency += info['efficiency']

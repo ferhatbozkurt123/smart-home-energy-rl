@@ -1,0 +1,27 @@
+Model Performance Analysis Results
+=================================
+
+Reward Statistics:
+  Mean: 320.3618
+  Std:  2.2368
+  Min:  313.2306
+  Max:  328.0759
+
+Cost Statistics:
+  Mean: 0.4722
+  Std:  0.0052
+  Min:  0.4571
+  Max:  0.4878
+
+Comfort Statistics:
+  Mean: 0.6067
+  Std:  0.0074
+  Min:  0.5831
+  Max:  0.6360
+
+Efficiency Statistics:
+  Mean: 0.3462
+  Std:  0.0070
+  Min:  0.3257
+  Max:  0.3669
+

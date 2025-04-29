@@ -1,0 +1,210 @@
+2025-04-29 18:41:40,074 - utils.utils - INFO - Starting training...
+2025-04-29 18:41:40,912 - utils.utils - INFO - New best model saved at episode 0 with reward: 320.7018
+2025-04-29 18:41:40,939 - utils.utils - INFO - Episode 0 - Training Reward: 320.7018, Validation Reward: 333.9180
+2025-04-29 18:41:40,944 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:40,956 - utils.utils - INFO - New best model saved at episode 1 with reward: 323.9332
+2025-04-29 18:41:41,044 - utils.utils - INFO - New best model saved at episode 9 with reward: 324.7014
+2025-04-29 18:41:41,070 - utils.utils - INFO - Episode 10 - Training Reward: 318.2879, Validation Reward: 333.3895
+2025-04-29 18:41:41,071 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:41,194 - utils.utils - INFO - Episode 20 - Training Reward: 320.6930, Validation Reward: 332.9266
+2025-04-29 18:41:41,195 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:41,217 - utils.utils - INFO - New best model saved at episode 22 with reward: 325.4040
+2025-04-29 18:41:41,318 - utils.utils - INFO - Episode 30 - Training Reward: 320.1865, Validation Reward: 333.4669
+2025-04-29 18:41:41,318 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:41,436 - utils.utils - INFO - Episode 40 - Training Reward: 321.7667, Validation Reward: 334.8018
+2025-04-29 18:41:41,437 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:41,556 - utils.utils - INFO - Episode 50 - Training Reward: 321.0933, Validation Reward: 333.9868
+2025-04-29 18:41:41,557 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:41,674 - utils.utils - INFO - Episode 60 - Training Reward: 320.3392, Validation Reward: 335.6487
+2025-04-29 18:41:41,675 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:41,792 - utils.utils - INFO - Episode 70 - Training Reward: 318.9923, Validation Reward: 334.0988
+2025-04-29 18:41:41,793 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:41,910 - utils.utils - INFO - Episode 80 - Training Reward: 323.7126, Validation Reward: 334.4885
+2025-04-29 18:41:41,910 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:42,026 - utils.utils - INFO - Episode 90 - Training Reward: 318.4187, Validation Reward: 335.0844
+2025-04-29 18:41:42,027 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:42,143 - utils.utils - INFO - Episode 100 - Training Reward: 318.2563, Validation Reward: 335.7793
+2025-04-29 18:41:42,144 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:42,259 - utils.utils - INFO - Episode 110 - Training Reward: 322.7494, Validation Reward: 334.9273
+2025-04-29 18:41:42,261 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:42,375 - utils.utils - INFO - Episode 120 - Training Reward: 319.7195, Validation Reward: 335.6414
+2025-04-29 18:41:42,377 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:42,492 - utils.utils - INFO - Episode 130 - Training Reward: 322.0081, Validation Reward: 333.7530
+2025-04-29 18:41:42,494 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:42,608 - utils.utils - INFO - Episode 140 - Training Reward: 319.4468, Validation Reward: 334.1239
+2025-04-29 18:41:42,609 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:42,620 - utils.utils - INFO - New best model saved at episode 141 with reward: 326.7324
+2025-04-29 18:41:42,726 - utils.utils - INFO - Episode 150 - Training Reward: 323.7819, Validation Reward: 335.4152
+2025-04-29 18:41:42,727 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:42,842 - utils.utils - INFO - Episode 160 - Training Reward: 321.3223, Validation Reward: 334.4713
+2025-04-29 18:41:42,843 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:42,958 - utils.utils - INFO - Episode 170 - Training Reward: 320.4420, Validation Reward: 332.5344
+2025-04-29 18:41:42,959 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:43,075 - utils.utils - INFO - Episode 180 - Training Reward: 318.4413, Validation Reward: 334.2576
+2025-04-29 18:41:43,076 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:43,354 - utils.utils - INFO - Episode 190 - Training Reward: 322.3245, Validation Reward: 335.5839
+2025-04-29 18:41:43,357 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:43,504 - utils.utils - INFO - Episode 200 - Training Reward: 318.3466, Validation Reward: 334.6325
+2025-04-29 18:41:43,506 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:43,641 - utils.utils - INFO - Episode 210 - Training Reward: 318.2433, Validation Reward: 334.4962
+2025-04-29 18:41:43,643 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:43,760 - utils.utils - INFO - Episode 220 - Training Reward: 320.4739, Validation Reward: 333.0274
+2025-04-29 18:41:43,761 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:43,878 - utils.utils - INFO - Episode 230 - Training Reward: 321.2892, Validation Reward: 335.5770
+2025-04-29 18:41:43,879 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:43,996 - utils.utils - INFO - Episode 240 - Training Reward: 321.5859, Validation Reward: 334.2905
+2025-04-29 18:41:43,997 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:44,115 - utils.utils - INFO - Episode 250 - Training Reward: 324.7755, Validation Reward: 334.7107
+2025-04-29 18:41:44,127 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:44,243 - utils.utils - INFO - Episode 260 - Training Reward: 318.8163, Validation Reward: 335.3364
+2025-04-29 18:41:44,244 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:44,359 - utils.utils - INFO - Episode 270 - Training Reward: 315.2111, Validation Reward: 335.7340
+2025-04-29 18:41:44,361 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:44,476 - utils.utils - INFO - Episode 280 - Training Reward: 319.7661, Validation Reward: 333.6095
+2025-04-29 18:41:44,478 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:44,593 - utils.utils - INFO - Episode 290 - Training Reward: 321.8211, Validation Reward: 334.2171
+2025-04-29 18:41:44,595 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:44,711 - utils.utils - INFO - Episode 300 - Training Reward: 320.8058, Validation Reward: 335.6848
+2025-04-29 18:41:44,713 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:44,829 - utils.utils - INFO - Episode 310 - Training Reward: 322.0462, Validation Reward: 333.9849
+2025-04-29 18:41:44,831 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:44,946 - utils.utils - INFO - Episode 320 - Training Reward: 320.7502, Validation Reward: 334.8696
+2025-04-29 18:41:44,948 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:45,063 - utils.utils - INFO - Episode 330 - Training Reward: 323.0166, Validation Reward: 334.1555
+2025-04-29 18:41:45,064 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:45,189 - utils.utils - INFO - Episode 340 - Training Reward: 317.3305, Validation Reward: 333.6047
+2025-04-29 18:41:45,190 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:45,274 - utils.utils - INFO - New best model saved at episode 348 with reward: 327.0846
+2025-04-29 18:41:45,308 - utils.utils - INFO - Episode 350 - Training Reward: 325.8473, Validation Reward: 333.6727
+2025-04-29 18:41:45,310 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:45,425 - utils.utils - INFO - Episode 360 - Training Reward: 319.6592, Validation Reward: 334.8337
+2025-04-29 18:41:45,427 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:45,543 - utils.utils - INFO - Episode 370 - Training Reward: 323.6888, Validation Reward: 335.8897
+2025-04-29 18:41:45,545 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:45,660 - utils.utils - INFO - Episode 380 - Training Reward: 322.0230, Validation Reward: 334.9173
+2025-04-29 18:41:45,662 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:45,776 - utils.utils - INFO - Episode 390 - Training Reward: 319.9511, Validation Reward: 333.2691
+2025-04-29 18:41:45,778 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:45,893 - utils.utils - INFO - Episode 400 - Training Reward: 320.1069, Validation Reward: 332.8745
+2025-04-29 18:41:45,895 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:45,915 - utils.utils - INFO - New best model saved at episode 402 with reward: 328.1037
+2025-04-29 18:41:46,011 - utils.utils - INFO - Episode 410 - Training Reward: 316.8626, Validation Reward: 334.4224
+2025-04-29 18:41:46,013 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:46,128 - utils.utils - INFO - Episode 420 - Training Reward: 321.4647, Validation Reward: 335.4333
+2025-04-29 18:41:46,130 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:46,244 - utils.utils - INFO - Episode 430 - Training Reward: 322.1862, Validation Reward: 335.5007
+2025-04-29 18:41:46,247 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:46,361 - utils.utils - INFO - Episode 440 - Training Reward: 320.7585, Validation Reward: 334.8394
+2025-04-29 18:41:46,363 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:46,478 - utils.utils - INFO - Episode 450 - Training Reward: 317.5220, Validation Reward: 334.7961
+2025-04-29 18:41:46,481 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:46,599 - utils.utils - INFO - Episode 460 - Training Reward: 317.4551, Validation Reward: 332.5246
+2025-04-29 18:41:46,601 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:46,716 - utils.utils - INFO - Episode 470 - Training Reward: 318.3365, Validation Reward: 333.4318
+2025-04-29 18:41:46,718 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:46,833 - utils.utils - INFO - Episode 480 - Training Reward: 321.4527, Validation Reward: 335.7868
+2025-04-29 18:41:46,835 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:46,950 - utils.utils - INFO - Episode 490 - Training Reward: 321.9146, Validation Reward: 334.8815
+2025-04-29 18:41:46,953 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:47,068 - utils.utils - INFO - Episode 500 - Training Reward: 322.7558, Validation Reward: 334.8616
+2025-04-29 18:41:47,070 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:47,188 - utils.utils - INFO - Episode 510 - Training Reward: 320.1360, Validation Reward: 335.4586
+2025-04-29 18:41:47,190 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:47,304 - utils.utils - INFO - Episode 520 - Training Reward: 318.2690, Validation Reward: 334.0672
+2025-04-29 18:41:47,306 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:47,422 - utils.utils - INFO - Episode 530 - Training Reward: 321.3756, Validation Reward: 336.1348
+2025-04-29 18:41:47,425 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:47,540 - utils.utils - INFO - Episode 540 - Training Reward: 318.9221, Validation Reward: 334.4397
+2025-04-29 18:41:47,543 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:47,658 - utils.utils - INFO - Episode 550 - Training Reward: 317.0698, Validation Reward: 335.6819
+2025-04-29 18:41:47,661 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:47,775 - utils.utils - INFO - Episode 560 - Training Reward: 323.4083, Validation Reward: 335.1589
+2025-04-29 18:41:47,778 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:47,892 - utils.utils - INFO - Episode 570 - Training Reward: 318.0652, Validation Reward: 334.9038
+2025-04-29 18:41:47,895 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:48,010 - utils.utils - INFO - Episode 580 - Training Reward: 322.3191, Validation Reward: 332.8657
+2025-04-29 18:41:48,012 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:48,128 - utils.utils - INFO - Episode 590 - Training Reward: 322.6653, Validation Reward: 335.8713
+2025-04-29 18:41:48,131 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:48,247 - utils.utils - INFO - Episode 600 - Training Reward: 316.0420, Validation Reward: 335.3664
+2025-04-29 18:41:48,250 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:48,365 - utils.utils - INFO - Episode 610 - Training Reward: 317.0224, Validation Reward: 335.4866
+2025-04-29 18:41:48,369 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:48,483 - utils.utils - INFO - Episode 620 - Training Reward: 320.9974, Validation Reward: 334.6699
+2025-04-29 18:41:48,486 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:48,601 - utils.utils - INFO - Episode 630 - Training Reward: 323.8248, Validation Reward: 332.7337
+2025-04-29 18:41:48,604 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:48,719 - utils.utils - INFO - Episode 640 - Training Reward: 317.0353, Validation Reward: 335.5914
+2025-04-29 18:41:48,722 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:48,837 - utils.utils - INFO - Episode 650 - Training Reward: 322.5721, Validation Reward: 333.3424
+2025-04-29 18:41:48,840 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:48,955 - utils.utils - INFO - Episode 660 - Training Reward: 320.9967, Validation Reward: 336.6310
+2025-04-29 18:41:48,959 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:49,074 - utils.utils - INFO - Episode 670 - Training Reward: 321.8468, Validation Reward: 336.0014
+2025-04-29 18:41:49,077 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:49,192 - utils.utils - INFO - Episode 680 - Training Reward: 326.3219, Validation Reward: 332.6946
+2025-04-29 18:41:49,195 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:49,309 - utils.utils - INFO - Episode 690 - Training Reward: 323.7468, Validation Reward: 333.7189
+2025-04-29 18:41:49,313 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:49,431 - utils.utils - INFO - Episode 700 - Training Reward: 321.4440, Validation Reward: 334.4691
+2025-04-29 18:41:49,435 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:49,549 - utils.utils - INFO - Episode 710 - Training Reward: 321.4979, Validation Reward: 334.3836
+2025-04-29 18:41:49,552 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:49,667 - utils.utils - INFO - Episode 720 - Training Reward: 315.8662, Validation Reward: 333.6236
+2025-04-29 18:41:49,671 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:49,784 - utils.utils - INFO - Episode 730 - Training Reward: 321.0744, Validation Reward: 335.0079
+2025-04-29 18:41:49,788 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:49,902 - utils.utils - INFO - Episode 740 - Training Reward: 317.8516, Validation Reward: 334.3390
+2025-04-29 18:41:49,905 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:50,019 - utils.utils - INFO - Episode 750 - Training Reward: 320.5181, Validation Reward: 333.5204
+2025-04-29 18:41:50,023 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:50,138 - utils.utils - INFO - Episode 760 - Training Reward: 323.0839, Validation Reward: 335.9031
+2025-04-29 18:41:50,141 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:50,257 - utils.utils - INFO - Episode 770 - Training Reward: 316.4884, Validation Reward: 335.0492
+2025-04-29 18:41:50,260 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:50,377 - utils.utils - INFO - Episode 780 - Training Reward: 321.0315, Validation Reward: 334.4258
+2025-04-29 18:41:50,380 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:50,494 - utils.utils - INFO - Episode 790 - Training Reward: 325.0998, Validation Reward: 335.8672
+2025-04-29 18:41:50,498 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:50,612 - utils.utils - INFO - Episode 800 - Training Reward: 318.4143, Validation Reward: 335.4687
+2025-04-29 18:41:50,615 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:50,742 - utils.utils - INFO - Episode 810 - Training Reward: 319.3837, Validation Reward: 335.2422
+2025-04-29 18:41:50,746 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:50,877 - utils.utils - INFO - Episode 820 - Training Reward: 317.6056, Validation Reward: 334.3934
+2025-04-29 18:41:50,880 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:50,996 - utils.utils - INFO - Episode 830 - Training Reward: 320.1153, Validation Reward: 333.2064
+2025-04-29 18:41:50,999 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:51,116 - utils.utils - INFO - Episode 840 - Training Reward: 319.7770, Validation Reward: 334.1867
+2025-04-29 18:41:51,120 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:51,236 - utils.utils - INFO - Episode 850 - Training Reward: 315.9547, Validation Reward: 336.4749
+2025-04-29 18:41:51,240 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:51,355 - utils.utils - INFO - Episode 860 - Training Reward: 316.9846, Validation Reward: 334.7375
+2025-04-29 18:41:51,359 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:51,474 - utils.utils - INFO - Episode 870 - Training Reward: 320.5598, Validation Reward: 334.6265
+2025-04-29 18:41:51,478 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:51,597 - utils.utils - INFO - Episode 880 - Training Reward: 323.5617, Validation Reward: 335.7667
+2025-04-29 18:41:51,600 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:51,717 - utils.utils - INFO - Episode 890 - Training Reward: 318.7928, Validation Reward: 334.2322
+2025-04-29 18:41:51,720 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:51,837 - utils.utils - INFO - Episode 900 - Training Reward: 320.2751, Validation Reward: 334.4300
+2025-04-29 18:41:51,841 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:51,957 - utils.utils - INFO - Episode 910 - Training Reward: 320.9679, Validation Reward: 332.9695
+2025-04-29 18:41:51,961 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:52,076 - utils.utils - INFO - Episode 920 - Training Reward: 323.4598, Validation Reward: 335.7792
+2025-04-29 18:41:52,080 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:52,195 - utils.utils - INFO - Episode 930 - Training Reward: 322.9499, Validation Reward: 334.7948
+2025-04-29 18:41:52,199 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:52,313 - utils.utils - INFO - Episode 940 - Training Reward: 320.5936, Validation Reward: 335.3414
+2025-04-29 18:41:52,317 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:52,432 - utils.utils - INFO - Episode 950 - Training Reward: 320.2046, Validation Reward: 335.9052
+2025-04-29 18:41:52,435 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:52,446 - utils.utils - INFO - New best model saved at episode 951 with reward: 329.3623
+2025-04-29 18:41:52,552 - utils.utils - INFO - Episode 960 - Training Reward: 321.3503, Validation Reward: 335.7918
+2025-04-29 18:41:52,556 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:52,672 - utils.utils - INFO - Episode 970 - Training Reward: 321.8753, Validation Reward: 335.5277
+2025-04-29 18:41:52,676 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:52,791 - utils.utils - INFO - Episode 980 - Training Reward: 320.4264, Validation Reward: 333.9122
+2025-04-29 18:41:52,795 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:52,909 - utils.utils - INFO - Episode 990 - Training Reward: 317.8854, Validation Reward: 335.0596
+2025-04-29 18:41:52,914 - utils.utils - INFO - Training data saved to data/training_data.csv
+2025-04-29 18:41:53,074 - utils.utils - INFO - Training completed

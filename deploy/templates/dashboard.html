@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Home Energy Management Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/chart.js@3.7.0/dist/chart.min.css" rel="stylesheet">
+    <style>
+        .metric-card {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            background-color: #fff;
+        }
+        .log-container {
+            height: 300px;
+            overflow-y: auto;
+            background-color: #f8f9fa;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .log-entry {
+            margin-bottom: 5px;
+            padding: 5px;
+            border-bottom: 1px solid #dee2e6;
+        }
+        .training-log { color: #0d6efd; }
+        .testing-log { color: #198754; }
+        .analysis-log { color: #dc3545; }
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin-bottom: 20px;
+        }
+        .device-hours-chart {
+            height: 400px;
+        }
+        .table {
+            margin-top: 15px;
+        }
+        .table th {
+            background-color: #f8f9fa;
+        }
+        .model-analysis-section {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+        }
+        .device-status {
+            display: inline-block;
+            padding: 5px 10px;
+            margin: 2px;
+            border-radius: 4px;
+            background-color: #e9ecef;
+            font-size: 0.9em;
+        }
+        .table-container {
+            background-color: #ffffff;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid py-4">
+        <h1 class="text-center mb-4">Smart Home Energy Management Dashboard</h1>
+        
+        <!-- Process Status Section -->
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <div class="metric-card bg-primary text-white">
+                    <h5>Training Status</h5>
+                    <p id="training-status">Loading...</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="metric-card bg-success text-white">
+                    <h5>Testing Status</h5>
+                    <p id="testing-status">Loading...</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="metric-card bg-danger text-white">
+                    <h5>Analysis Status</h5>
+                    <p id="analysis-status">Loading...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Metrics Section -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="metric-card">
+                    <h5>Current Reward</h5>
+                    <p id="current-reward">Loading...</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="metric-card">
+                    <h5>Energy Cost</h5>
+                    <p id="energy-cost">Loading...</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="metric-card">
+                    <h5>Comfort Score</h5>
+                    <p id="comfort-score">Loading...</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="metric-card">
+                    <h5>Efficiency Score</h5>
+                    <p id="efficiency-score">Loading...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Test Results Section -->
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="metric-card">
+                    <h5>Test Results</h5>
+                    <div id="test-results">
+                        <p>Average Reward: <span id="test-avg-reward">Loading...</span></p>
+                        <p>Average Cost: <span id="test-avg-cost">Loading...</span></p>
+                        <p>Average Comfort: <span id="test-avg-comfort">Loading...</span></p>
+                        <p>Average Efficiency: <span id="test-avg-efficiency">Loading...</span></p>
+                        <p>Last Updated: <span id="test-timestamp">Loading...</span></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="chart-container">
+                    <canvas id="test-chart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analysis Results Section -->
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="metric-card">
+                    <h5>Analysis Results</h5>
+                    <div id="analysis-results">
+                        <p>Best Episode: <span id="best-episode">Loading...</span></p>
+                        <p>Best Reward: <span id="best-reward">Loading...</span></p>
+                        <p>Cost Efficiency: <span id="cost-efficiency">Loading...</span></p>
+                        <p>Comfort-Efficiency Ratio: <span id="comfort-efficiency-ratio">Loading...</span></p>
+                        <p>Last Updated: <span id="analysis-timestamp">Loading...</span></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="chart-container">
+                    <canvas id="analysis-chart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Model Analysis Section -->
+        <div class="model-analysis-section">
+            <div class="row">
+                <div class="col-12">
+                    <h3 class="text-center mb-4">Model Analysis Results</h3>
+                </div>
+                
+                <!-- Device Operating Hours -->
+                <div class="col-md-6">
+                    <div class="chart-container">
+                        <h3>Device Operating Hours</h3>
+                        <canvas id="operatingHoursChart"></canvas>
+                    </div>
+                </div>
+                
+                <!-- Best Device Combinations -->
+                <div class="col-md-6">
+                    <div class="table-container">
+                        <h3>Best Device Combinations</h3>
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Hour</th>
+                                        <th>Devices</th>
+                                        <th>Reward</th>
+                                        <th>Efficiency</th>
+                                        <th>Cost</th>
+                                        <th>Comfort</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="combinationsTableBody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Energy Consumption Patterns -->
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="metric-card">
+                    <h5>Energy Consumption Patterns</h5>
+                    <div class="chart-container">
+                        <canvas id="energy-patterns-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Cost Efficiency Analysis -->
+            <div class="col-md-6">
+                <div class="metric-card">
+                    <h5>Cost Efficiency Analysis</h5>
+                    <div class="chart-container">
+                        <canvas id="cost-efficiency-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Comfort-Efficiency Tradeoff -->
+            <div class="col-md-12">
+                <div class="metric-card">
+                    <h5>Comfort-Efficiency Tradeoff Analysis</h5>
+                    <div class="chart-container">
+                        <canvas id="tradeoff-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="chart-container">
+                    <canvas id="reward-chart"></canvas>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="chart-container">
+                    <canvas id="cost-chart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Logs Section -->
+        <div class="row">
+            <div class="col-md-4">
+                <h4>Training Logs</h4>
+                <div class="log-container" id="training-logs"></div>
+            </div>
+            <div class="col-md-4">
+                <h4>Testing Logs</h4>
+                <div class="log-container" id="testing-logs"></div>
+            </div>
+            <div class="col-md-4">
+                <h4>Analysis Logs</h4>
+                <div class="log-container" id="analysis-logs"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.0/dist/chart.min.js"></script>
+    <script>
+        // Initialize charts
+        const rewardCtx = document.getElementById('reward-chart').getContext('2d');
+        const costCtx = document.getElementById('cost-chart').getContext('2d');
+
+        const rewardChart = new Chart(rewardCtx, {
+            type: 'line',
+            data: {
+                labels: [],
+                datasets: [{
+                    label: 'Reward',
+                    data: [],
+                    borderColor: 'rgb(75, 192, 192)',
+                    tension: 0.1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        });
+
+        const costChart = new Chart(costCtx, {
+            type: 'line',
+            data: {
+                labels: [],
+                datasets: [{
+                    label: 'Cost',
+                    data: [],
+                    borderColor: 'rgb(255, 99, 132)',
+                    tension: 0.1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        });
+
+        // Initialize test chart
+        const testCtx = document.getElementById('test-chart').getContext('2d');
+        const testChart = new Chart(testCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Reward', 'Cost', 'Comfort', 'Efficiency'],
+                datasets: [{
+                    label: 'Test Results',
+                    data: [],
+                    backgroundColor: [
+                        'rgba(75, 192, 192, 0.2)',
+                        'rgba(255, 99, 132, 0.2)',
+                        'rgba(54, 162, 235, 0.2)',
+                        'rgba(255, 206, 86, 0.2)'
+                    ],
+                    borderColor: [
+                        'rgba(75, 192, 192, 1)',
+                        'rgba(255, 99, 132, 1)',
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(255, 206, 86, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        // Initialize analysis chart
+        const analysisCtx = document.getElementById('analysis-chart').getContext('2d');
+        const analysisChart = new Chart(analysisCtx, {
+            type: 'scatter',
+            data: {
+                datasets: [{
+                    label: 'Comfort vs Efficiency',
+                    data: [],
+                    backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Comfort Score'
+                        }
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: 'Efficiency Score'
+                        }
+                    }
+                }
+            }
+        });
+
+        // Initialize model analysis charts
+        const energyPatternsCtx = document.getElementById('energy-patterns-chart').getContext('2d');
+        const costEfficiencyCtx = document.getElementById('cost-efficiency-chart').getContext('2d');
+        const tradeoffCtx = document.getElementById('tradeoff-chart').getContext('2d');
+
+        const energyPatternsChart = new Chart(energyPatternsCtx, {
+            type: 'line',
+            data: {
+                labels: [],
+                datasets: [{
+                    label: 'Energy Consumption',
+                    data: [],
+                    borderColor: 'rgb(75, 192, 192)',
+                    tension: 0.1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        title: {
+                            display: true,
+                            text: 'Energy (kWh)'
+                        }
+                    }
+                }
+            }
+        });
+
+        const costEfficiencyChart = new Chart(costEfficiencyCtx, {
+            type: 'line',
+            data: {
+                labels: [],
+                datasets: [{
+                    label: 'Cost Efficiency',
+                    data: [],
+                    borderColor: 'rgb(255, 99, 132)',
+                    tension: 0.1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        title: {
+                            display: true,
+                            text: 'Reward/Cost Ratio'
+                        }
+                    }
+                }
+            }
+        });
+
+        const tradeoffChart = new Chart(tradeoffCtx, {
+            type: 'scatter',
+            data: {
+                datasets: [{
+                    label: 'Comfort vs Efficiency',
+                    data: [],
+                    backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Comfort Score'
+                        }
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: 'Efficiency Score'
+                        }
+                    }
+                }
+            }
+        });
+
+        // Initialize device hours chart
+        const deviceHoursCtx = document.getElementById('operatingHoursChart').getContext('2d');
+        let operatingHoursChart;
+
+        // Update process status
+        function updateProcessStatus() {
+            fetch('/api/process_status')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('training-status').innerHTML = 
+                        `Status: ${data.training.status}<br>
+                         Best Reward: ${data.training.best_reward}<br>
+                         Episodes: ${data.training.total_episodes}`;
+                    
+                    document.getElementById('testing-status').innerHTML = 
+                        `Status: ${data.testing.status}<br>
+                         Episodes: ${data.testing.total_episodes}`;
+                    
+                    document.getElementById('analysis-status').innerHTML = 
+                        `Status: ${data.analyzing.status}`;
+                });
+        }
+
+        // Update metrics
+        function updateMetrics() {
+            fetch('/api/metrics')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('current-reward').textContent = data.reward.toFixed(4);
+                    document.getElementById('energy-cost').textContent = data.cost.toFixed(4);
+                    document.getElementById('comfort-score').textContent = data.comfort.toFixed(4);
+                    document.getElementById('efficiency-score').textContent = data.efficiency.toFixed(4);
+                });
+        }
+
+        // Update training history
+        function updateTrainingHistory() {
+            fetch('/api/training_history')
+                .then(response => response.json())
+                .then(data => {
+                    const episodes = data.map(d => d.episode);
+                    const rewards = data.map(d => d.reward);
+                    const costs = data.map(d => d.cost);
+
+                    rewardChart.data.labels = episodes;
+                    rewardChart.data.datasets[0].data = rewards;
+                    rewardChart.update();
+
+                    costChart.data.labels = episodes;
+                    costChart.data.datasets[0].data = costs;
+                    costChart.update();
+                });
+        }
+
+        // Update test results
+        function updateTestResults() {
+            fetch('/api/test_results')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('test-avg-reward').textContent = data.average_reward.toFixed(4);
+                    document.getElementById('test-avg-cost').textContent = data.average_cost.toFixed(4);
+                    document.getElementById('test-avg-comfort').textContent = data.average_comfort.toFixed(4);
+                    document.getElementById('test-avg-efficiency').textContent = data.average_efficiency.toFixed(4);
+                    document.getElementById('test-timestamp').textContent = data.timestamp;
+
+                    testChart.data.datasets[0].data = [
+                        data.average_reward,
+                        data.average_cost,
+                        data.average_comfort,
+                        data.average_efficiency
+                    ];
+                    testChart.update();
+                });
+        }
+
+        // Update analysis results
+        function updateAnalysisResults() {
+            fetch('/api/analysis_results')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('best-episode').textContent = data.best_episode;
+                    document.getElementById('best-reward').textContent = data.best_reward.toFixed(4);
+                    document.getElementById('cost-efficiency').textContent = data.cost_efficiency.toFixed(4);
+                    document.getElementById('comfort-efficiency-ratio').textContent = data.comfort_efficiency_ratio.toFixed(4);
+                    document.getElementById('analysis-timestamp').textContent = data.timestamp;
+
+                    analysisChart.data.datasets[0].data = data.comfort_efficiency_points;
+                    analysisChart.update();
+                });
+        }
+
+        // Update model analysis results
+        function updateModelAnalysis() {
+            fetch('/api/analysis_results')
+                .then(response => response.json())
+                .then(data => {
+                    updateOperatingHoursChart(data.hourly_consumption);
+                    updateCombinationsTable(data.best_combinations);
+                    
+                    // Update energy patterns chart
+                    if (data.episodes && data.energy_consumption) {
+                        energyPatternsChart.data.labels = data.episodes;
+                        energyPatternsChart.data.datasets[0].data = data.energy_consumption;
+                        energyPatternsChart.update();
+                    }
+                    
+                    // Update cost efficiency chart
+                    if (data.episodes && data.cost_efficiency_history) {
+                        costEfficiencyChart.data.labels = data.episodes;
+                        costEfficiencyChart.data.datasets[0].data = data.cost_efficiency_history;
+                        costEfficiencyChart.update();
+                    }
+                    
+                    // Update tradeoff chart
+                    if (data.comfort_efficiency_points) {
+                        tradeoffChart.data.datasets[0].data = data.comfort_efficiency_points;
+                        tradeoffChart.update();
+                    }
+                })
+                .catch(error => {
+                    console.error('Error updating model analysis:', error);
+                });
+        }
+
+        // Update operating hours chart
+        function updateOperatingHoursChart(hourlyConsumption) {
+            const hours = Object.keys(hourlyConsumption);
+            const consumption = Object.values(hourlyConsumption);
+
+            if (!operatingHoursChart) {
+                operatingHoursChart = new Chart(deviceHoursCtx, {
+                    type: 'line',
+                    data: {
+                        labels: hours.map(h => `${h}:00`),
+                        datasets: [{
+                            label: 'Power Consumption (kW)',
+                            data: consumption,
+                            borderColor: 'rgb(75, 192, 192)',
+                            tension: 0.1,
+                            fill: false
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                title: {
+                                    display: true,
+                                    text: 'Power Consumption (kW)'
+                                }
+                            },
+                            x: {
+                                title: {
+                                    display: true,
+                                    text: 'Hour of Day'
+                                }
+                            }
+                        }
+                    }
+                });
+            } else {
+                operatingHoursChart.data.datasets[0].data = consumption;
+                operatingHoursChart.update();
+            }
+        }
+
+        // Update combinations table
+        function updateCombinationsTable(combinations) {
+            const tableBody = document.getElementById('combinationsTableBody');
+            tableBody.innerHTML = '';
+            
+            combinations.forEach(combo => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${combo.hour}:00</td>
+                    <td>${combo.devices.join(', ')}</td>
+                    <td>${combo.reward.toFixed(2)}</td>
+                    <td>${combo.efficiency.toFixed(2)}</td>
+                    <td>${combo.cost.toFixed(2)}</td>
+                    <td>${combo.comfort.toFixed(2)}</td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        // Update logs
+        function updateLogs() {
+            fetch('/api/logs')
+                .then(response => response.json())
+                .then(data => {
+                    const trainingLogs = document.getElementById('training-logs');
+                    const testingLogs = document.getElementById('testing-logs');
+                    const analysisLogs = document.getElementById('analysis-logs');
+
+                    trainingLogs.innerHTML = data.training.map(log => 
+                        `<div class="log-entry training-log">${log}</div>`).join('');
+                    
+                    testingLogs.innerHTML = data.testing.map(log => 
+                        `<div class="log-entry testing-log">${log}</div>`).join('');
+                    
+                    analysisLogs.innerHTML = data.analysis.map(log => 
+                        `<div class="log-entry analysis-log">${log}</div>`).join('');
+                });
+        }
+
+        // Update all data periodically
+        function updateAll() {
+            updateProcessStatus();
+            updateMetrics();
+            updateTrainingHistory();
+            updateTestResults();
+            updateAnalysisResults();
+            updateModelAnalysis();
+            updateLogs();
+        }
+
+        // Initial update
+        updateAll();
+
+        // Update every 5 seconds
+        setInterval(updateAll, 5000);
+    </script>
+</body>
+</html> 

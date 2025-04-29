@@ -72,32 +72,32 @@ def simulate_weather(hour: int, day_of_year: int) -> Dict[str, float]:
     Returns:
         Dictionary containing weather parameters
     """
-    # Base temperature varies with season
+    # Base temperature varies with season (daha gerçekçi)
     season = (day_of_year % 365) / 365
-    base_temp = 15 + 10 * np.sin(2 * np.pi * season - np.pi/2)
+    base_temp = 15 + 15 * np.sin(2 * np.pi * season - np.pi/2)  # Daha belirgin mevsimsel değişim
     
-    # Daily temperature variation
-    daily_temp = 5 * np.sin(2 * np.pi * hour / 24 - np.pi/2)
+    # Daily temperature variation (daha gerçekçi)
+    daily_temp = 8 * np.sin(2 * np.pi * hour / 24 - np.pi/2)  # Daha belirgin günlük değişim
     
-    # Add some randomness
-    temp_noise = np.random.normal(0, 2)
+    # Add some randomness (daha gerçekçi)
+    temp_noise = np.random.normal(0, 3)  # Daha fazla rastgelelik
     
     # Calculate final temperature
     temperature = base_temp + daily_temp + temp_noise
     
-    # Humidity varies inversely with temperature
-    humidity = 50 + 30 * np.sin(2 * np.pi * hour / 24) + np.random.normal(0, 5)
+    # Humidity varies inversely with temperature (daha gerçekçi)
+    humidity = 50 + 40 * np.sin(2 * np.pi * hour / 24) + np.random.normal(0, 8)
     humidity = np.clip(humidity, 20, 90)
     
-    # Wind speed (m/s)
-    wind_speed = 2 + 3 * np.random.random()
+    # Wind speed (m/s) (daha gerçekçi)
+    wind_speed = 2 + 5 * np.random.random()  # Daha değişken rüzgar
     
-    # Solar radiation (W/m²)
+    # Solar radiation (W/m²) (daha gerçekçi)
     solar = 0
     if 6 <= hour <= 18:  # Daytime
-        solar = 800 * np.sin(np.pi * (hour - 6) / 12)
-        solar += np.random.normal(0, 50)
-    solar = np.clip(solar, 0, 1000)
+        solar = 1000 * np.sin(np.pi * (hour - 6) / 12)  # Daha yüksek maksimum değer
+        solar += np.random.normal(0, 100)  # Daha fazla rastgelelik
+    solar = np.clip(solar, 0, 1200)  # Daha yüksek maksimum değer
     
     return {
         'temperature': float(temperature),
@@ -116,7 +116,7 @@ def calculate_energy_cost(consumption: float, base_price: float, price_multiplie
         price_multiplier: Price multiplier for current time period
         
     Returns:
-        Energy cost
+        Energy cost in TL
     """
     # Convert watts to kilowatts
     consumption_kw = consumption / 1000
@@ -124,7 +124,10 @@ def calculate_energy_cost(consumption: float, base_price: float, price_multiplie
     # Calculate final price
     price = base_price * price_multiplier
     
-    return consumption_kw * price
+    # Calculate cost for the hour
+    hourly_cost = consumption_kw * price
+    
+    return hourly_cost
 
 def calculate_appliance_priority(appliance: str, user_active: bool) -> float:
     """
@@ -158,56 +161,47 @@ def calculate_appliance_priority(appliance: str, user_active: bool) -> float:
         else:
             return priorities[appliance] * 0.6
 
-def calculate_comfort_score(appliance_states: Dict[str, float], weather_state: Dict[str, float], 
-                         user_active: float, appliances: Dict[str, Dict[str, Any]]) -> float:
+def calculate_comfort_score(
+    appliance_states: Dict[str, float],
+    weather_state: Dict[str, float],
+    user_activity: float,
+    appliance_configs: Dict[str, Dict]
+) -> float:
     """
-    Calculate comfort score based on environmental conditions.
+    Calculate user comfort score based on appliance states and environmental conditions.
     
     Args:
         appliance_states: Current state of each appliance
         weather_state: Current weather conditions
-        user_active: User activity level
-        appliances: Appliance configurations
+        user_activity: Current user activity level
+        appliance_configs: Configuration for each appliance
         
     Returns:
-        Comfort score (0-1)
+        Comfort score between 0 and 1
     """
-    # Temperature comfort (ideal range: 20-24°C)
-    temp_score = 1.0
-    if weather_state['temperature'] < 20:
-        temp_score = max(0, 1 - (20 - weather_state['temperature']) / 10)
-    elif weather_state['temperature'] > 24:
-        temp_score = max(0, 1 - (weather_state['temperature'] - 24) / 10)
+    comfort_score = 0.0
+    total_weight = 0.0
     
-    # Lighting comfort
-    light_score = appliance_states['Lights'] if user_active > 0.5 else 1.0
-    
-    # HVAC comfort
-    hvac_score = 0.0
-    if weather_state['temperature'] < 20:  # Heating needed
-        hvac_score = appliance_states['Electric Heater']
-    elif weather_state['temperature'] > 24:  # Cooling needed
-        hvac_score = appliance_states['ac']
-    else:
-        hvac_score = 1.0
-    
-    # Appliance usage comfort
-    appliance_score = 0.0
     for appliance, state in appliance_states.items():
-        if appliance not in ['ac', 'Electric Heater', 'lights']:  # Already counted
-            comfort_impact = appliances[appliance]['comfort_impact']
-            appliance_score += state * comfort_impact
-    appliance_score /= len(appliance_states) - 3  # Normalize
+        comfort_impact = appliance_configs[appliance]['comfort_impact']
+        
+        # Calculate appliance-specific comfort contribution
+        if appliance == 'hvac':
+            # HVAC comfort depends on temperature difference
+            ideal_temp = 22.0  # Ideal room temperature
+            current_temp = weather_state['temperature']
+            temp_diff = abs(current_temp - ideal_temp)
+            max_diff = 10.0  # Maximum comfortable temperature difference
+            temp_comfort = max(0, 1 - temp_diff / max_diff)
+            appliance_comfort = temp_comfort * state
+        else:
+            # Other appliances' comfort based on state and user activity
+            appliance_comfort = 1 - abs(state - user_activity)
+        
+        comfort_score += comfort_impact * appliance_comfort
+        total_weight += comfort_impact
     
-    # Combine scores with weights
-    comfort_score = (
-        0.4 * temp_score +
-        0.2 * light_score +
-        0.3 * hvac_score +
-        0.1 * appliance_score
-    )
-    
-    return float(np.clip(comfort_score, 0, 1))
+    return comfort_score / total_weight if total_weight > 0 else 0.0
 
 def calculate_energy_efficiency(total_consumption: float, peak_demand_history: List[float],
                             weather_state: Dict[str, float], user_activity: float) -> float:

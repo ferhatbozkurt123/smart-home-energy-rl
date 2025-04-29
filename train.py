@@ -13,12 +13,14 @@ from torch.utils.tensorboard import SummaryWriter
 
 from env.energy_env import EnergyEnv
 from agents.ddpg_agent import DDPGAgent
-from data import DataManager
+from utils.data_manager import DataManager
 from config import Config
 from utils.utils import setup_logging, set_seed
 from utils.metrics import Metrics
 from utils.tensorboard_logger import TensorBoardLogger
 from utils.hyperparameter_tuning import HyperparameterTuner
+from utils.curriculum_learning import CurriculumLearning
+from utils.prioritized_replay_buffer import PrioritizedReplayBuffer
 
 class EarlyStopping:
     """Early stopping to prevent overfitting."""
@@ -67,7 +69,7 @@ def run_episode(
     is_training: bool = True
 ) -> Tuple[float, float, float, float]:
     """
-    Run a single episode.
+    Run a single episode with improved training process.
     
     Args:
         env: The environment instance
@@ -83,10 +85,15 @@ def run_episode(
     total_cost = 0
     total_comfort = 0
     total_efficiency = 0
+    steps = 0
+    episode_history = []
     
     while not done:
-        # Select action
-        action = agent.select_action(state)
+        # Select action with exploration
+        if is_training and steps < agent.config.WARMUP_STEPS:
+            action = env.action_space.sample()  # Random actions during warmup
+        else:
+            action = agent.select_action(state, add_noise=is_training)
         
         # Take step in environment
         next_state, reward, done, info = env.step(action)
@@ -94,7 +101,10 @@ def run_episode(
         # Store experience in replay buffer if training
         if is_training:
             agent.store_experience(state, action, reward, next_state, done)
-            agent.train()
+            
+            # Train only after warmup and at specified frequency
+            if steps >= agent.config.WARMUP_STEPS and steps % agent.config.UPDATE_EVERY == 0:
+                agent.train()
         
         # Update metrics
         total_reward += reward
@@ -102,17 +112,65 @@ def run_episode(
         total_comfort += info['comfort']
         total_efficiency += info['efficiency']
         
+        # Store episode history
+        episode_history.append({
+            'state': state,
+            'action': action,
+            'reward': reward,
+            'next_state': next_state,
+            'done': done,
+            'info': info
+        })
+        
         # Update state
         state = next_state
+        steps += 1
     
-    return total_reward, total_cost, total_comfort, total_efficiency
+    # Calculate averages
+    avg_cost = total_cost / steps
+    avg_comfort = total_comfort / steps
+    avg_efficiency = total_efficiency / steps
+    
+    # Analyze episode performance
+    if is_training:
+        analyze_episode_performance(episode_history, agent)
+    
+    return total_reward, avg_cost, avg_comfort, avg_efficiency
+
+def analyze_episode_performance(episode_history: List[Dict], agent: DDPGAgent) -> None:
+    """
+    Analyze episode performance and update agent parameters if needed.
+    
+    Args:
+        episode_history: List of episode transitions
+        agent: DDPG agent instance
+    """
+    # Calculate average reward
+    avg_reward = np.mean([t['reward'] for t in episode_history])
+    
+    # Calculate action statistics
+    actions = np.array([t['action'] for t in episode_history])
+    action_mean = np.mean(actions, axis=0)
+    action_std = np.std(actions, axis=0)
+    
+    # Update noise parameters based on performance
+    if avg_reward < 0:
+        agent.config.NOISE_STD *= 1.1  # Increase exploration
+    else:
+        agent.config.NOISE_STD *= 0.99  # Decrease exploration
+    
+    # Log performance metrics
+    logging.getLogger(__name__).info(
+        f"Episode analysis - Avg reward: {avg_reward:.2f}, "
+        f"Action mean: {action_mean}, Action std: {action_std}"
+    )
 
 def train(
     config: Config,
     logger: Optional[logging.Logger] = None
 ) -> Tuple[List[float], List[float]]:
     """
-    Train the DDPG agent.
+    Train the DDPG agent with advanced training process.
     
     Args:
         config: Configuration object
@@ -141,77 +199,46 @@ def train(
     data_manager = DataManager(config, logger)
     
     # Training loop
-    best_reward = float('-inf')
-    episodes_without_improvement = 0
-    history = []
-    
-    for episode in range(config.MAX_EPISODES):
-        # Training episode
+    best_reward = -np.inf
+    for episode in tqdm(range(config.MAX_EPISODES), desc="Training"):
+        # Run training episode
         reward, cost, comfort, efficiency = run_episode(env, agent, is_training=True)
         training_rewards.append(reward)
         
-        # Log training metrics
+        # Log metrics
         writer.add_scalar('Training/Reward', reward, episode)
         writer.add_scalar('Training/Cost', cost, episode)
         writer.add_scalar('Training/Comfort', comfort, episode)
         writer.add_scalar('Training/Efficiency', efficiency, episode)
         
-        # Geçmişi biriktir
-        history.append({
-            'episode': episode,
-            'reward': reward,
-            'cost': cost,
-            'comfort': comfort,
-            'efficiency': efficiency
-        })
+        # Save best model
+        if reward > best_reward:
+            best_reward = reward
+            agent.save_models(os.path.join(config.MODEL_DIR, 'best_model.pt'))
+            logger.info(f"New best model saved at episode {episode} with reward: {reward:.4f}")
         
-        # Validation episode (every 10 episodes)
-        if episode % 10 == 0:
-            with torch.no_grad():
-                val_reward, val_cost, val_comfort, val_efficiency = run_episode(
-                    env, agent, is_training=False
-                )
-                validation_rewards.append(val_reward)
-                
-                # Log validation metrics
-                writer.add_scalar('Validation/Reward', val_reward, episode)
-                writer.add_scalar('Validation/Cost', val_cost, episode)
-                writer.add_scalar('Validation/Comfort', val_comfort, episode)
-                writer.add_scalar('Validation/Efficiency', val_efficiency, episode)
-                
-                # Save best model
-                if val_reward > best_reward:
-                    best_reward = val_reward
-                    episodes_without_improvement = 0
-                    agent.save_models(os.path.join(config.MODEL_DIR, 'best_model.pt'))
-                else:
-                    episodes_without_improvement += 1
-        
-        # Save training data periodically (tüm geçmişi kaydet)
-        if episode % config.SAVE_INTERVAL == 0:
-            df = pd.DataFrame(history)
-            file_path = os.path.join(
-                config.DATA_DIR,
-                f'training_data_episode_{episode}.xlsx'
+        # Run validation episode every N episodes
+        if episode % config.VALIDATION_INTERVAL == 0:
+            val_reward, val_cost, val_comfort, val_efficiency = run_episode(env, agent, is_training=False)
+            validation_rewards.append(val_reward)
+            
+            # Log validation metrics
+            writer.add_scalar('Validation/Reward', val_reward, episode)
+            writer.add_scalar('Validation/Cost', val_cost, episode)
+            writer.add_scalar('Validation/Comfort', val_comfort, episode)
+            writer.add_scalar('Validation/Efficiency', val_efficiency, episode)
+            
+            logger.info(
+                f"Episode {episode} - Training Reward: {reward:.4f}, "
+                f"Validation Reward: {val_reward:.4f}"
             )
-            df.to_excel(file_path, index=False)
-            logger.info(f"Training data saved to {file_path}")
         
-        # Early stopping
-        if episodes_without_improvement >= config.EARLY_STOPPING_PATIENCE:
-            logger.info("Early stopping triggered")
-            break
-        
-        # Log progress
-        logger.info(
-            f"Episode {episode}: "
-            f"Reward = {reward:.2f}, "
-            f"Cost = {cost:.2f}, "
-            f"Comfort = {comfort:.2f}, "
-            f"Efficiency = {efficiency:.2f}"
-        )
+        # Save training data
+        data_manager.save_training_data(episode, reward, cost, comfort, efficiency)
     
+    # Close writer
     writer.close()
+    
     return training_rewards, validation_rewards
 
 def plot_training_results(rewards, costs, comfort_scores, efficiency_scores, log_dir):

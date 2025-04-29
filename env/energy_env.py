@@ -1,30 +1,76 @@
+import numpy as np
 import gym
 from gym import spaces
-import numpy as np
-from typing import Dict, Tuple, Any, List
+from typing import Dict, List, Tuple, Optional
+from .simulators import WeatherSimulator, TariffManager, UserPreferences
 from config import Config
 from utils.utils import simulate_temperature, calculate_energy_cost, simulate_weather, calculate_appliance_priority, calculate_comfort_score, calculate_energy_efficiency
+import torch
 
 class EnergyEnv(gym.Env):
     """Custom Gym environment for energy management in a smart home."""
     
     def __init__(self, config: Config):
-        super(EnergyEnv, self).__init__()
+        """Initialize the environment."""
+        super().__init__()
         self.config = config
+        self.difficulty = 0.0  # Default difficulty level
         
-        # Define observation and action spaces
-        self.observation_space = gym.spaces.Box(
+        self.current_step = 0
+        self.total_consumption = 0
+        self.appliance_states = {appliance: 0.0 for appliance in config.APPLIANCES.keys()}
+        self.weather = WeatherSimulator()
+        self.tariff = TariffManager()
+        self.user = UserPreferences()
+        
+        # Initialize histories
+        self.consumption_history = []
+        self.cost_history = []
+        self.comfort_history = []
+        self.efficiency_history = []
+        
+        # Define action and observation spaces
+        self.action_space = spaces.Box(
+            low=-1,
+            high=1,
+            shape=(len(config.APPLIANCES),),
+            dtype=np.float32
+        )
+        
+        # Observation space includes:
+        # - Current time (hour)
+        # - Weather conditions (temperature, humidity)
+        # - Current tariff rate
+        # - User preferences
+        # - Appliance states
+        # - Historical consumption
+        obs_dim = (
+            1 +  # Time
+            2 +  # Weather
+            1 +  # Tariff
+            len(config.USER_PREFERENCES) +  # User preferences
+            len(config.APPLIANCES) +  # Appliance states
+            self.config.HISTORY_WINDOW  # Historical consumption
+        )
+        self.observation_space = spaces.Box(
             low=-np.inf,
             high=np.inf,
-            shape=(self.config.OBSERVATION_SPACE_DIM,),
+            shape=(obs_dim,),
             dtype=np.float32
         )
-        self.action_space = gym.spaces.Box(
-            low=-1.0,
-            high=1.0,
-            shape=(self.config.ACTION_SPACE_DIM,),
-            dtype=np.float32
-        )
+        
+        # Initialize environment state
+        self.current_step = 0
+        self.weather_state = {'temperature': 20.0, 'humidity': 0.5}
+        self.user_activity = 0.0
+        self.appliance_states = {appliance: 0.0 for appliance in self.config.APPLIANCES}
+        self.peak_demand = 0.0
+        self.last_actions = {appliance: 0.0 for appliance in self.config.APPLIANCES}
+        self.completed_tasks = set()
+        self.consumption_history = []  # Track energy consumption history
+        
+        # Set initial random seeds
+        self.np_random = np.random.default_rng()
         
         # Initialize environment state
         self.current_step = 0
@@ -49,7 +95,7 @@ class EnergyEnv(gym.Env):
         self._update_weather()
         self._update_user_activity()
         
-        return self._get_observation()
+        return self._get_state()
     
     def _update_weather(self) -> None:
         """Update weather state based on current time."""
@@ -77,97 +123,207 @@ class EnergyEnv(gym.Env):
             self.peak_demand_history.pop(0)
     
     def _calculate_total_consumption(self) -> float:
-        """Calculate total energy consumption including weather and user activity effects."""
-        total = 0.0
+        """Calculate total energy consumption."""
+        total_consumption = 0.0
         for appliance, state in self.appliance_states.items():
-            config = self.config.APPLIANCES[appliance]
-            base_consumption = state * (config['max_power'] - config['min_power']) + config['min_power']
-            
-            # Apply weather effects
-            if config['weather_dependency']:
-                if appliance in ['ac', 'heater']:
-                    temp_diff = abs(self.weather_state['temperature'] - self.config.IDEAL_TEMPERATURE)
-                    weather_factor = 1.0 + (temp_diff / 10.0)  # 10°C difference doubles consumption
-                else:
-                    weather_factor = 1.0
-            else:
-                weather_factor = 1.0
-            
-            # Apply user activity effects
-            if appliance in ['lights']:
-                activity_factor = 1.0 + self.user_activity
-            else:
-                activity_factor = 1.0
-            
-            total += base_consumption * weather_factor * activity_factor
-        
-        return total
+            power_range = self.config.APPLIANCES[appliance]['power_range']
+            # Convert state from [0, 1] to actual power consumption
+            consumption = state * (power_range[1] - power_range[0]) + power_range[0]
+            total_consumption += consumption
+        return total_consumption
     
-    def _get_observation(self) -> np.ndarray:
-        """Get current environment state as observation."""
+    def _get_state(self) -> np.ndarray:
+        """Get current state observation."""
         hour = self.current_step % 24
-        day_of_week = (self.current_step // 24) % 7
+        temperature, humidity = self.weather.step()
+        self.user.update(hour)
         
-        # Normalize values
-        normalized_states = [state for state in self.appliance_states.values()]
-        normalized_weather = [
-            (self.weather_state['temperature'] - self.config.MIN_TEMPERATURE) / (self.config.MAX_TEMPERATURE - self.config.MIN_TEMPERATURE),
-            (self.weather_state['humidity'] - self.config.MIN_HUMIDITY) / (self.config.MAX_HUMIDITY - self.config.MIN_HUMIDITY),
-            (self.weather_state['solar_radiation'] - self.config.MIN_SOLAR) / (self.config.MAX_SOLAR - self.config.MIN_SOLAR)
-        ]
+        # Normalize time to [0, 1]
+        normalized_time = hour / 24.0
         
-        # Combine all observations
-        observation = np.array([
-            hour / 24.0,  # Normalized hour
-            day_of_week / 7.0,  # Normalized day of week
-            self.user_activity,  # User activity level
-            *normalized_states,  # Appliance states
-            *normalized_weather,  # Weather conditions
-            self._calculate_total_consumption() / 10000.0  # Normalized total consumption
-        ], dtype=np.float32)
+        # Normalize temperature to [0, 1]
+        normalized_temp = (temperature - 10) / 25.0  # Temperature range: 10-35°C
         
-        return observation
+        # Get current electricity rate
+        rate = self.tariff.get_current_rate(hour)
+        normalized_rate = rate / 0.3  # Assuming maximum rate is $0.3/kWh
+        
+        # Get user preferences
+        user_prefs = list(self.config.USER_PREFERENCES.values())
+        
+        # Get appliance states
+        appliance_states = list(self.appliance_states.values())
+        
+        # Get consumption history
+        if len(self.consumption_history) < self.config.HISTORY_WINDOW:
+            history = [0.0] * self.config.HISTORY_WINDOW
+            if self.consumption_history:
+                history[-len(self.consumption_history):] = [
+                    c / 10000.0 for c in self.consumption_history
+                ]
+        else:
+            history = [
+                c / 10000.0 for c in self.consumption_history[-self.config.HISTORY_WINDOW:]
+            ]
+        
+        # Combine all components
+        state = np.concatenate([
+            [normalized_time],
+            [normalized_temp, humidity],
+            [normalized_rate],
+            user_prefs,
+            appliance_states,
+            history
+        ])
+        
+        return state.astype(np.float32)
     
     def _calculate_reward(self) -> float:
-        """Calculate reward based on multiple factors."""
-        # Cost penalty
+        """
+        Calculate the reward for the current state with advanced reward mechanism.
+        
+        Returns:
+            float: Total reward
+        """
+        # Temel ödül bileşenleri
         cost_penalty = self._calculate_cost_penalty()
-        
-        # Comfort penalty
         comfort_penalty = self._calculate_comfort_penalty()
-        
-        # Peak demand penalty
+        efficiency_score = self._calculate_efficiency_score()
         peak_penalty = self._calculate_peak_penalty()
         
-        # Task completion reward
-        task_reward = self._calculate_task_reward()
+        # Yeni ödül bileşenleri
+        stability_bonus = self._calculate_stability_bonus()
+        task_completion_bonus = self._calculate_task_completion_bonus()
+        energy_balance_bonus = self._calculate_energy_balance_bonus()
+        user_satisfaction_bonus = self._calculate_user_satisfaction_bonus()
+        tariff_optimization_bonus = self._calculate_tariff_optimization_bonus()
+        appliance_usage_bonus = self._calculate_appliance_usage_bonus()
+        weather_adaptation_bonus = self._calculate_weather_adaptation_bonus()
         
-        # Energy efficiency score
-        efficiency_score = self._calculate_efficiency_score()
+        # Tarife bazlı ağırlıklar
+        tariff_info = self._get_current_tariff_info()
+        current_tariff = tariff_info['current_tariff']
         
-        # Combine all components with weights
-        reward = (
-            -self.config.COST_WEIGHT * cost_penalty +
-            -self.config.COMFORT_WEIGHT * comfort_penalty +
-            -self.config.PEAK_WEIGHT * peak_penalty +
-            self.config.TASK_WEIGHT * task_reward +
-            self.config.EFFICIENCY_WEIGHT * efficiency_score
+        # Zorluk seviyesine göre temel ağırlıklar
+        base_cost_weight = self.config.COST_WEIGHT * (1.0 + 0.2 * self.difficulty)
+        base_comfort_weight = self.config.COMFORT_WEIGHT * (1.0 + 0.1 * self.difficulty)
+        base_efficiency_weight = self.config.EFFICIENCY_WEIGHT * (1.0 + 0.15 * self.difficulty)
+        
+        # Tarife bazlı ağırlık ayarlamaları
+        if current_tariff == 'T2':  # Puant tarifesi
+            cost_weight = base_cost_weight * 1.5
+            comfort_weight = base_comfort_weight * 0.8
+            efficiency_weight = base_efficiency_weight * 1.2
+        elif current_tariff == 'T3':  # Gece tarifesi
+            cost_weight = base_cost_weight * 0.7
+            comfort_weight = base_comfort_weight * 1.2
+            efficiency_weight = base_efficiency_weight * 0.9
+        else:  # Gündüz tarifesi
+            cost_weight = base_cost_weight
+            comfort_weight = base_comfort_weight
+            efficiency_weight = base_efficiency_weight
+        
+        # Diğer ağırlıklar
+        peak_weight = self.config.PEAK_PENALTY_WEIGHT * (1.0 + 0.1 * self.difficulty)
+        stability_weight = 0.2 + 0.1 * self.difficulty
+        task_weight = 0.3 + 0.2 * self.difficulty
+        balance_weight = 0.1 + 0.1 * self.difficulty
+        satisfaction_weight = 0.2 + 0.1 * self.difficulty
+        tariff_opt_weight = 0.3 + 0.2 * self.difficulty
+        appliance_weight = 0.2 + 0.1 * self.difficulty
+        weather_weight = 0.15 + 0.1 * self.difficulty
+        
+        # Toplam ödül hesaplama
+        total_reward = (
+            -cost_weight * cost_penalty +
+            comfort_weight * (1.0 - comfort_penalty) +
+            efficiency_weight * efficiency_score +
+            -peak_weight * peak_penalty +
+            stability_weight * stability_bonus +
+            task_weight * task_completion_bonus +
+            balance_weight * energy_balance_bonus +
+            satisfaction_weight * user_satisfaction_bonus +
+            tariff_opt_weight * tariff_optimization_bonus +
+            appliance_weight * appliance_usage_bonus +
+            weather_weight * weather_adaptation_bonus
         )
         
-        return reward
+        # Tarife değişimine yakın bonus
+        if tariff_info['minutes_to_next'] < 60:
+            next_tariff = tariff_info['next_tariff']
+            if next_tariff == 'T2':  # Puant tarifesine geçiş
+                total_reward *= 1.2
+            elif next_tariff == 'T3':  # Gece tarifesine geçiş
+                total_reward *= 1.1
+        
+        # Uzun vadeli planlama bonusu
+        if self._is_long_term_planning_effective():
+            total_reward *= 1.1
+        
+        return total_reward
+    
+    def _calculate_max_consumption(self) -> float:
+        """Calculate maximum possible energy consumption."""
+        max_consumption = 0.0
+        for appliance in self.config.APPLIANCES:
+            power_range = self.config.APPLIANCES[appliance]['power_range']
+            max_consumption += power_range[1]
+        return max_consumption
     
     def _calculate_cost_penalty(self) -> float:
-        """Calculate penalty based on energy costs."""
-        total_consumption = self._calculate_total_consumption()
+        """Calculate cost penalty based on current consumption and tariff."""
         hour = self.current_step % 24
+        rate = self.tariff.get_current_rate(hour)
+        current_consumption = self.consumption_history[-1] if self.consumption_history else 0
         
-        if hour in self.config.PEAK_HOURS:
-            price_multiplier = self.config.PEAK_PRICE_MULTIPLIER
-        else:
-            price_multiplier = self.config.OFF_PEAK_PRICE_MULTIPLIER
+        # Calculate cost in dollars (consumption in watts, rate in $/kWh)
+        cost = (current_consumption / 1000.0) * rate  # Convert W to kW
         
-        cost = calculate_energy_cost(total_consumption, self.config.PRICE_PER_KWH, price_multiplier)
-        return cost / 100.0  # Normalize to reasonable range
+        # Normalize by maximum possible cost
+        max_cost = (self._calculate_max_consumption() / 1000.0) * self.tariff.peak_rate_multiplier * self.tariff.current_rate
+        
+        return cost / max_cost
+    
+    def _get_current_tariff_info(self) -> Dict:
+        """
+        Get information about current tariff period.
+        
+        Returns:
+            Dict: Current tariff information
+        """
+        hour = self.current_step % 24
+        current_tariff = None
+        next_tariff = None
+        minutes_to_next = 0
+        
+        # Find current tariff
+        for tariff, period in self.config.TARIFF_PERIODS.items():
+            if period['start'] <= period['end']:
+                if period['start'] <= hour < period['end']:
+                    current_tariff = tariff
+                    minutes_to_next = (period['end'] - hour) * 60
+                    break
+            else:
+                if hour >= period['start'] or hour < period['end']:
+                    current_tariff = tariff
+                    if hour >= period['start']:
+                        minutes_to_next = (24 - hour + period['end']) * 60
+                    else:
+                        minutes_to_next = (period['end'] - hour) * 60
+                    break
+        
+        # Find next tariff
+        tariffs = list(self.config.TARIFF_PERIODS.keys())
+        current_index = tariffs.index(current_tariff)
+        next_tariff = tariffs[(current_index + 1) % len(tariffs)]
+        
+        return {
+            'current_tariff': current_tariff,
+            'next_tariff': next_tariff,
+            'minutes_to_next': minutes_to_next,
+            'current_price': self.config.TARIFF_PERIODS[current_tariff]['price'],
+            'next_price': self.config.TARIFF_PERIODS[next_tariff]['price']
+        }
     
     def _calculate_comfort_penalty(self) -> float:
         """Calculate penalty based on user comfort."""
@@ -190,65 +346,285 @@ class EnergyEnv(gym.Env):
             return (current_demand - avg_demand) / avg_demand
         return 0.0
     
-    def _calculate_task_reward(self) -> float:
-        """Calculate reward for completing scheduled tasks."""
-        reward = 0.0
-        hour = self.current_step % 24
+    def _calculate_stability_bonus(self) -> float:
+        """
+        Calculate bonus for stable energy consumption.
         
-        for appliance, config in self.config.APPLIANCES.items():
-            if config['control_type'] == 'schedulable':
-                ideal_time = config['ideal_usage_time']
-                time_diff = abs(hour - ideal_time)
-                
-                if time_diff <= 2:  # Within 2 hours of ideal time
-                    if self.appliance_states[appliance] > 0.5:  # Appliance is being used
-                        reward += 1.0 - (time_diff / 2.0)
+        Returns:
+            float: Stability bonus
+        """
+        if len(self.peak_demand_history) < 2:
+            return 0.0
         
-        return reward
+        # Son 24 saatlik tüketim varyansını hesapla
+        recent_consumption = self.peak_demand_history[-24:]
+        if len(recent_consumption) < 2:
+            return 0.0
+        
+        variance = np.var(recent_consumption)
+        max_variance = 1000.0  # Maksimum kabul edilebilir varyans
+        
+        # Varyans ne kadar düşükse bonus o kadar yüksek
+        stability_bonus = max(0.0, 1.0 - (variance / max_variance))
+        return stability_bonus
     
-    def _calculate_efficiency_score(self) -> float:
-        """Calculate energy efficiency score."""
-        return calculate_energy_efficiency(
-            self._calculate_total_consumption(),
-            self.peak_demand_history,
-            self.weather_state,
-            self.user_activity
+    def _calculate_task_completion_bonus(self) -> float:
+        """Calculate bonus for completing scheduled tasks."""
+        score = 0.0
+        total_priority = 0.0
+        
+        for appliance, state in self.appliance_states.items():
+            priority = self.config.APPLIANCES[appliance]['priority']
+            # Higher score for high-priority appliances running at appropriate times
+            score += priority * state * self.user.activity_level
+            total_priority += priority
+        
+        return score / total_priority if total_priority > 0 else 0.0
+    
+    def _calculate_energy_balance_bonus(self) -> float:
+        """
+        Calculate bonus for maintaining energy balance.
+        
+        Returns:
+            float: Energy balance bonus
+        """
+        # Üretim ve tüketim dengesini hesapla
+        production = self.weather_state['solar_radiation']
+        consumption = self._calculate_total_consumption()
+        
+        # Denge oranı (0-1 arası)
+        balance_ratio = min(production / (consumption + 1e-6), 1.0)
+        
+        # Denge bonusu
+        balance_bonus = balance_ratio * 0.5  # Maksimum 0.5 bonus
+        
+        return balance_bonus
+    
+    def _calculate_user_satisfaction_bonus(self) -> float:
+        """
+        Calculate bonus for user satisfaction.
+        
+        Returns:
+            float: User satisfaction bonus
+        """
+        satisfaction_score = 0.0
+        
+        # Konfor seviyesi
+        comfort_score = 1.0 - self._calculate_comfort_penalty()
+        
+        # Görev tamamlama oranı
+        completed_tasks = sum(1 for a in self.appliance_states.values() 
+                             if a > 0.5)
+        total_tasks = sum(1 for a in self.appliance_states.values())
+        task_completion_ratio = completed_tasks / (total_tasks + 1e-6)
+        
+        # Maliyet etkinliği
+        cost_score = 1.0 - min(self._calculate_cost_penalty(), 1.0)
+        
+        # Kullanıcı memnuniyet skoru
+        satisfaction_score = (
+            0.4 * comfort_score +
+            0.3 * task_completion_ratio +
+            0.3 * cost_score
         )
+        
+        return satisfaction_score
+    
+    def _calculate_tariff_optimization_bonus(self) -> float:
+        """
+        Calculate bonus for optimal tariff usage.
+        
+        Returns:
+            float: Tariff optimization bonus
+        """
+        tariff_info = self._get_current_tariff_info()
+        current_tariff = tariff_info['current_tariff']
+        
+        # Tüketim oranı
+        consumption_ratio = self._calculate_total_consumption() / self._calculate_max_consumption()
+        
+        # Tarife bazlı optimal tüketim hedefleri
+        if current_tariff == 'T2':  # Puant tarifesi
+            target_ratio = 0.3  # Düşük tüketim hedefi
+        elif current_tariff == 'T3':  # Gece tarifesi
+            target_ratio = 0.8  # Yüksek tüketim hedefi
+        else:  # Gündüz tarifesi
+            target_ratio = 0.5  # Orta tüketim hedefi
+        
+        # Hedef tüketime yakınlık bonusu
+        ratio_diff = abs(consumption_ratio - target_ratio)
+        optimization_bonus = max(0.0, 1.0 - ratio_diff)
+        
+        return optimization_bonus
+    
+    def _calculate_appliance_usage_bonus(self) -> float:
+        """Calculate bonus for efficient appliance usage."""
+        score = 0.0
+        total_weight = 0.0
+        
+        for appliance, state in self.appliance_states.items():
+            config = self.config.APPLIANCES[appliance]
+            weight = config['comfort_impact']
+            
+            # Calculate usage efficiency
+            if state > 0:  # If appliance is being used
+                # Higher score for using appliance during appropriate activity levels
+                usage_score = 1 - abs(state - self.user.activity_level)
+                # Higher score for using appliance within power range
+                power_range = config['power_range']
+                power = state * (power_range[1] - power_range[0]) + power_range[0]
+                power_score = 1 - (power - power_range[0]) / (power_range[1] - power_range[0])
+                score += weight * (0.7 * usage_score + 0.3 * power_score)
+            else:
+                # Small bonus for keeping unused appliances off
+                score += weight * 0.1
+            
+            total_weight += weight
+        
+        return score / total_weight if total_weight > 0 else 0.0
+    
+    def _calculate_weather_adaptation_bonus(self) -> float:
+        """
+        Calculate bonus for weather-adaptive behavior.
+        
+        Returns:
+            float: Weather adaptation bonus
+        """
+        # Hava durumu bazlı adaptasyon
+        temperature = self.weather_state['temperature']
+        solar_radiation = self.weather_state['solar_radiation']
+        
+        # Sıcaklık adaptasyonu
+        temp_diff = abs(temperature - self.config.IDEAL_TEMPERATURE)
+        temp_adaptation = max(0.0, 1.0 - (temp_diff / 10.0))
+        
+        # Güneş ışınımı adaptasyonu
+        solar_ratio = min(solar_radiation / self.config.MAX_SOLAR, 1.0)
+        solar_adaptation = solar_ratio
+        
+        # Toplam adaptasyon bonusu
+        adaptation_bonus = 0.6 * temp_adaptation + 0.4 * solar_adaptation
+        
+        return adaptation_bonus
+    
+    def _is_long_term_planning_effective(self) -> bool:
+        """
+        Check if long-term planning is effective.
+        
+        Returns:
+            bool: True if long-term planning is effective
+        """
+        # Son 24 saatlik tüketim trendi
+        if len(self.consumption_history) < 24:
+            return False
+        
+        recent_consumption = self.consumption_history[-24:]
+        consumption_trend = np.polyfit(range(24), recent_consumption, 1)[0]
+        
+        # Son 24 saatlik maliyet trendi
+        recent_costs = [self._calculate_cost_penalty() for _ in range(24)]
+        cost_trend = np.polyfit(range(24), recent_costs, 1)[0]
+        
+        # Trend analizi
+        is_consumption_stable = abs(consumption_trend) < 100  # 100W/saat'ten az değişim
+        is_cost_decreasing = cost_trend < 0
+        
+        return is_consumption_stable and is_cost_decreasing
     
     def step(self, action: np.ndarray) -> Tuple[np.ndarray, float, bool, Dict]:
-        """Take a step in the environment."""
-        # Update appliance states based on action
-        for i, appliance in enumerate(self.config.APPLIANCES.keys()):
-            self.appliance_states[appliance] = float(action[i])
+        """
+        Take a step in the environment.
         
-        # Update environment state
-        self._update_weather()
-        self._update_user_activity()
-        self.total_consumption = self._calculate_total_consumption()
+        Args:
+            action: Array of actions for each appliance
+            
+        Returns:
+            next_state: Next state observation
+            reward: Reward for the action
+            done: Whether the episode is done
+            info: Additional information
+        """
+        # Update time step
+        self.current_step += 1
+        
+        # Convert action to numpy array if it's not already
+        if isinstance(action, torch.Tensor):
+            action = action.detach().cpu().numpy()
+        elif not isinstance(action, np.ndarray):
+            action = np.array(action, dtype=np.float32)
+        
+        # Ensure action is 1D array
+        if len(action.shape) > 1:
+            action = action.flatten()
+        
+        # Update appliance states
+        for i, appliance in enumerate(self.appliance_states.keys()):
+            # Ensure action is within bounds
+            action_value = float(np.clip(action[i], -1, 1))
+            # Convert from [-1, 1] to [0, 1] range
+            normalized_action = (action_value + 1) / 2
+            self.appliance_states[appliance] = normalized_action
+        
+        # Calculate energy consumption and costs
+        consumption = self._calculate_total_consumption()
+        cost = self._calculate_cost_penalty()
+        comfort = self._calculate_comfort_penalty()
+        efficiency = self._calculate_efficiency_score()
+        
+        # Update history
+        self.consumption_history.append(consumption)
+        self.cost_history.append(cost)
+        self.comfort_history.append(comfort)
+        self.efficiency_history.append(efficiency)
         
         # Calculate reward components
-        reward = self._calculate_reward()
-        comfort = self._calculate_comfort_penalty()
-        cost = self._calculate_cost_penalty()
-        efficiency = calculate_energy_efficiency(
-            self.total_consumption,
-            self.peak_demand_history,
-            self.weather_state,
-            self.user_activity
+        peak_penalty = self._calculate_peak_penalty()
+        stability = self._calculate_stability_bonus()
+        task_completion = self._calculate_task_completion_bonus()
+        energy_balance = self._calculate_energy_balance_bonus()
+        user_satisfaction = self._calculate_user_satisfaction_bonus()
+        tariff_optimization = self._calculate_tariff_optimization_bonus()
+        appliance_usage = self._calculate_appliance_usage_bonus()
+        weather_adaptation = self._calculate_weather_adaptation_bonus()
+        
+        # Calculate total reward
+        reward = (
+            -cost * self.config.COST_WEIGHT +
+            comfort * self.config.COMFORT_WEIGHT +
+            -peak_penalty * self.config.PEAK_PENALTY_WEIGHT +
+            stability * self.config.STABILITY_WEIGHT +
+            task_completion * self.config.TASK_COMPLETION_WEIGHT +
+            energy_balance * self.config.ENERGY_BALANCE_WEIGHT +
+            user_satisfaction * self.config.USER_SATISFACTION_WEIGHT +
+            tariff_optimization * self.config.TARIFF_OPTIMIZATION_WEIGHT +
+            appliance_usage * self.config.APPLIANCE_USAGE_WEIGHT +
+            weather_adaptation * self.config.WEATHER_ADAPTATION_WEIGHT +
+            efficiency * self.config.EFFICIENCY_WEIGHT
         )
         
-        # Update step counter
-        self.current_step += 1
+        # Check if episode is done
         done = self.current_step >= self.config.MAX_STEPS
         
+        # Get next state
+        next_state = self._get_state()
+        
+        # Additional info
         info = {
-            'comfort': comfort,
+            'consumption': consumption,
             'cost': cost,
+            'comfort': comfort,
             'efficiency': efficiency,
-            'total_consumption': self.total_consumption
+            'peak_penalty': peak_penalty,
+            'stability': stability,
+            'task_completion': task_completion,
+            'energy_balance': energy_balance,
+            'user_satisfaction': user_satisfaction,
+            'tariff_optimization': tariff_optimization,
+            'appliance_usage': appliance_usage,
+            'weather_adaptation': weather_adaptation
         }
         
-        return self._get_observation(), reward, done, info
+        return next_state, reward, done, info
     
     def render(self, mode: str = 'human') -> None:
         """Render the current state of the environment."""
@@ -262,4 +638,34 @@ class EnergyEnv(gym.Env):
             print(f"\nTotal Consumption: {self._calculate_total_consumption():.2f} W")
             print(f"Current Cost: ${self._calculate_cost_penalty() * 100.0:.2f}")
             print(f"Comfort Score: {1.0 - self._calculate_comfort_penalty():.2f}")
-            print(f"Efficiency Score: {self._calculate_efficiency_score():.2f}") 
+            print(f"Efficiency Score: {self._calculate_efficiency_score():.2f}")
+    
+    def set_difficulty(self, difficulty: float) -> None:
+        """
+        Set environment difficulty.
+        
+        Args:
+            difficulty: Difficulty level between 0 and 1
+        """
+        self.difficulty = difficulty
+        
+        # Adjust environment parameters based on difficulty
+        self.price_volatility = 0.1 + 0.4 * difficulty  # 0.1 to 0.5
+        self.weather_volatility = 0.1 + 0.4 * difficulty  # 0.1 to 0.5
+        print(f"Efficiency Score: {self._calculate_efficiency_score():.2f}")
+    
+    def _calculate_efficiency_score(self) -> float:
+        """Calculate the efficiency score based on energy usage patterns."""
+        # Get current consumption
+        current_consumption = self._calculate_total_consumption()
+        
+        # Get maximum possible consumption
+        max_consumption = self._calculate_max_consumption()
+        
+        # Calculate efficiency as ratio of current to maximum consumption
+        efficiency = 1.0 - (current_consumption / max_consumption)
+        
+        # Ensure efficiency is between 0 and 1
+        efficiency = max(0.0, min(1.0, efficiency))
+        
+        return efficiency 

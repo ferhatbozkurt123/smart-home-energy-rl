@@ -1,0 +1,268 @@
+2025-04-28 17:04:37,007 - utils.utils - INFO - Starting training...
+2025-04-28 17:04:38,286 - utils.utils - INFO - Training data saved to data/training_data_episode_0.xlsx
+2025-04-28 17:04:38,286 - utils.utils - INFO - Episode 0: Reward = -1.61, Cost = 0.00, Comfort = 115.17, Efficiency = 161.46
+2025-04-28 17:04:38,657 - utils.utils - INFO - Episode 1: Reward = 10.56, Cost = 0.00, Comfort = 79.16, Efficiency = 161.31
+2025-04-28 17:04:39,050 - utils.utils - INFO - Episode 2: Reward = 10.35, Cost = 0.00, Comfort = 81.93, Efficiency = 161.64
+2025-04-28 17:04:39,483 - utils.utils - INFO - Episode 3: Reward = 11.54, Cost = 0.00, Comfort = 78.49, Efficiency = 161.91
+2025-04-28 17:04:39,857 - utils.utils - INFO - Episode 4: Reward = 11.36, Cost = 0.00, Comfort = 77.73, Efficiency = 161.42
+2025-04-28 17:04:40,238 - utils.utils - INFO - Episode 5: Reward = 10.62, Cost = 0.00, Comfort = 79.66, Efficiency = 161.35
+2025-04-28 17:04:40,604 - utils.utils - INFO - Episode 6: Reward = 13.03, Cost = 0.00, Comfort = 71.88, Efficiency = 161.70
+2025-04-28 17:04:40,981 - utils.utils - INFO - Episode 7: Reward = 10.35, Cost = 0.00, Comfort = 81.74, Efficiency = 161.38
+2025-04-28 17:04:41,383 - utils.utils - INFO - Episode 8: Reward = 12.43, Cost = 0.00, Comfort = 74.91, Efficiency = 161.54
+2025-04-28 17:04:41,764 - utils.utils - INFO - Episode 9: Reward = 11.47, Cost = 0.00, Comfort = 78.27, Efficiency = 161.26
+2025-04-28 17:04:42,414 - utils.utils - INFO - Training data saved to data/training_data_episode_10.xlsx
+2025-04-28 17:04:42,414 - utils.utils - INFO - Episode 10: Reward = 11.36, Cost = 0.00, Comfort = 79.02, Efficiency = 161.35
+2025-04-28 17:04:42,870 - utils.utils - INFO - Episode 11: Reward = 12.76, Cost = 0.00, Comfort = 73.81, Efficiency = 161.78
+2025-04-28 17:04:43,344 - utils.utils - INFO - Episode 12: Reward = 10.47, Cost = 0.00, Comfort = 81.04, Efficiency = 161.43
+2025-04-28 17:04:43,704 - utils.utils - INFO - Episode 13: Reward = 10.66, Cost = 0.00, Comfort = 80.91, Efficiency = 161.42
+2025-04-28 17:04:44,058 - utils.utils - INFO - Episode 14: Reward = 12.17, Cost = 0.00, Comfort = 76.53, Efficiency = 161.66
+2025-04-28 17:04:44,405 - utils.utils - INFO - Episode 15: Reward = 12.46, Cost = 0.00, Comfort = 75.00, Efficiency = 161.55
+2025-04-28 17:04:44,792 - utils.utils - INFO - Episode 16: Reward = 11.83, Cost = 0.00, Comfort = 76.26, Efficiency = 161.54
+2025-04-28 17:04:45,145 - utils.utils - INFO - Episode 17: Reward = 12.53, Cost = 0.00, Comfort = 74.52, Efficiency = 161.66
+2025-04-28 17:04:45,505 - utils.utils - INFO - Episode 18: Reward = 11.98, Cost = 0.00, Comfort = 76.52, Efficiency = 161.70
+2025-04-28 17:04:45,858 - utils.utils - INFO - Episode 19: Reward = 13.19, Cost = 0.00, Comfort = 72.78, Efficiency = 161.38
+2025-04-28 17:04:46,231 - utils.utils - INFO - Training data saved to data/training_data_episode_20.xlsx
+2025-04-28 17:04:46,231 - utils.utils - INFO - Episode 20: Reward = 12.09, Cost = 0.00, Comfort = 75.73, Efficiency = 161.30
+2025-04-28 17:04:46,590 - utils.utils - INFO - Episode 21: Reward = 11.65, Cost = 0.00, Comfort = 77.10, Efficiency = 161.39
+2025-04-28 17:04:46,951 - utils.utils - INFO - Episode 22: Reward = 13.48, Cost = 0.00, Comfort = 71.13, Efficiency = 161.86
+2025-04-28 17:04:47,312 - utils.utils - INFO - Episode 23: Reward = 13.85, Cost = 0.00, Comfort = 70.07, Efficiency = 161.58
+2025-04-28 17:04:47,658 - utils.utils - INFO - Episode 24: Reward = 12.08, Cost = 0.00, Comfort = 76.23, Efficiency = 161.50
+2025-04-28 17:04:48,010 - utils.utils - INFO - Episode 25: Reward = 12.37, Cost = 0.00, Comfort = 74.91, Efficiency = 161.22
+2025-04-28 17:04:48,359 - utils.utils - INFO - Episode 26: Reward = 10.27, Cost = 0.00, Comfort = 82.49, Efficiency = 161.35
+2025-04-28 17:04:48,703 - utils.utils - INFO - Episode 27: Reward = 12.14, Cost = 0.00, Comfort = 76.26, Efficiency = 161.58
+2025-04-28 17:04:49,046 - utils.utils - INFO - Episode 28: Reward = 9.58, Cost = 0.00, Comfort = 83.72, Efficiency = 161.47
+2025-04-28 17:04:49,390 - utils.utils - INFO - Episode 29: Reward = 11.49, Cost = 0.00, Comfort = 77.53, Efficiency = 161.50
+2025-04-28 17:04:49,751 - utils.utils - INFO - Training data saved to data/training_data_episode_30.xlsx
+2025-04-28 17:04:49,751 - utils.utils - INFO - Episode 30: Reward = 11.31, Cost = 0.00, Comfort = 78.59, Efficiency = 161.70
+2025-04-28 17:04:50,095 - utils.utils - INFO - Episode 31: Reward = 13.10, Cost = 0.00, Comfort = 73.01, Efficiency = 161.54
+2025-04-28 17:04:50,439 - utils.utils - INFO - Episode 32: Reward = 11.61, Cost = 0.00, Comfort = 77.73, Efficiency = 161.66
+2025-04-28 17:04:50,783 - utils.utils - INFO - Episode 33: Reward = 13.51, Cost = 0.00, Comfort = 71.82, Efficiency = 161.54
+2025-04-28 17:04:51,128 - utils.utils - INFO - Episode 34: Reward = 12.35, Cost = 0.00, Comfort = 75.71, Efficiency = 161.54
+2025-04-28 17:04:51,474 - utils.utils - INFO - Episode 35: Reward = 11.51, Cost = 0.00, Comfort = 76.95, Efficiency = 161.50
+2025-04-28 17:04:51,816 - utils.utils - INFO - Episode 36: Reward = 13.76, Cost = 0.00, Comfort = 70.03, Efficiency = 161.58
+2025-04-28 17:04:52,158 - utils.utils - INFO - Episode 37: Reward = 12.97, Cost = 0.00, Comfort = 73.53, Efficiency = 161.38
+2025-04-28 17:04:52,500 - utils.utils - INFO - Episode 38: Reward = 12.16, Cost = 0.00, Comfort = 75.07, Efficiency = 161.38
+2025-04-28 17:04:52,844 - utils.utils - INFO - Episode 39: Reward = 12.52, Cost = 0.00, Comfort = 73.84, Efficiency = 161.62
+2025-04-28 17:04:53,214 - utils.utils - INFO - Training data saved to data/training_data_episode_40.xlsx
+2025-04-28 17:04:53,214 - utils.utils - INFO - Episode 40: Reward = 11.72, Cost = 0.00, Comfort = 77.15, Efficiency = 161.58
+2025-04-28 17:04:53,556 - utils.utils - INFO - Episode 41: Reward = 10.88, Cost = 0.00, Comfort = 80.29, Efficiency = 161.59
+2025-04-28 17:04:53,899 - utils.utils - INFO - Episode 42: Reward = 12.49, Cost = 0.00, Comfort = 72.82, Efficiency = 161.66
+2025-04-28 17:04:54,242 - utils.utils - INFO - Episode 43: Reward = 12.27, Cost = 0.00, Comfort = 75.34, Efficiency = 161.39
+2025-04-28 17:04:54,586 - utils.utils - INFO - Episode 44: Reward = 10.50, Cost = 0.00, Comfort = 81.52, Efficiency = 161.51
+2025-04-28 17:04:54,931 - utils.utils - INFO - Episode 45: Reward = 12.80, Cost = 0.00, Comfort = 73.35, Efficiency = 161.30
+2025-04-28 17:04:55,275 - utils.utils - INFO - Episode 46: Reward = 10.28, Cost = 0.00, Comfort = 80.68, Efficiency = 161.43
+2025-04-28 17:04:55,619 - utils.utils - INFO - Episode 47: Reward = 9.89, Cost = 0.00, Comfort = 83.38, Efficiency = 161.27
+2025-04-28 17:04:55,964 - utils.utils - INFO - Episode 48: Reward = 13.23, Cost = 0.00, Comfort = 72.89, Efficiency = 161.50
+2025-04-28 17:04:56,308 - utils.utils - INFO - Episode 49: Reward = 9.32, Cost = 0.00, Comfort = 85.31, Efficiency = 161.59
+2025-04-28 17:04:56,676 - utils.utils - INFO - Training data saved to data/training_data_episode_50.xlsx
+2025-04-28 17:04:56,676 - utils.utils - INFO - Episode 50: Reward = 12.33, Cost = 0.00, Comfort = 73.83, Efficiency = 161.39
+2025-04-28 17:04:57,021 - utils.utils - INFO - Episode 51: Reward = 12.70, Cost = 0.00, Comfort = 74.81, Efficiency = 161.74
+2025-04-28 17:04:57,364 - utils.utils - INFO - Episode 52: Reward = 11.40, Cost = 0.00, Comfort = 77.60, Efficiency = 161.39
+2025-04-28 17:04:57,708 - utils.utils - INFO - Episode 53: Reward = 12.82, Cost = 0.00, Comfort = 74.10, Efficiency = 161.50
+2025-04-28 17:04:58,060 - utils.utils - INFO - Episode 54: Reward = 12.61, Cost = 0.00, Comfort = 73.65, Efficiency = 161.26
+2025-04-28 17:04:58,406 - utils.utils - INFO - Episode 55: Reward = 11.29, Cost = 0.00, Comfort = 78.70, Efficiency = 161.51
+2025-04-28 17:04:58,785 - utils.utils - INFO - Episode 56: Reward = 12.75, Cost = 0.00, Comfort = 74.35, Efficiency = 161.50
+2025-04-28 17:04:59,130 - utils.utils - INFO - Episode 57: Reward = 11.84, Cost = 0.00, Comfort = 76.18, Efficiency = 161.47
+2025-04-28 17:04:59,474 - utils.utils - INFO - Episode 58: Reward = 11.68, Cost = 0.00, Comfort = 77.51, Efficiency = 161.66
+2025-04-28 17:04:59,816 - utils.utils - INFO - Episode 59: Reward = 10.47, Cost = 0.00, Comfort = 80.48, Efficiency = 161.55
+2025-04-28 17:05:00,224 - utils.utils - INFO - Training data saved to data/training_data_episode_60.xlsx
+2025-04-28 17:05:00,225 - utils.utils - INFO - Episode 60: Reward = 11.19, Cost = 0.00, Comfort = 79.49, Efficiency = 161.71
+2025-04-28 17:05:00,568 - utils.utils - INFO - Episode 61: Reward = 10.43, Cost = 0.00, Comfort = 80.38, Efficiency = 161.22
+2025-04-28 17:05:00,910 - utils.utils - INFO - Episode 62: Reward = 11.41, Cost = 0.00, Comfort = 77.25, Efficiency = 161.42
+2025-04-28 17:05:01,255 - utils.utils - INFO - Episode 63: Reward = 11.69, Cost = 0.00, Comfort = 77.98, Efficiency = 161.42
+2025-04-28 17:05:01,599 - utils.utils - INFO - Episode 64: Reward = 11.25, Cost = 0.00, Comfort = 77.93, Efficiency = 161.38
+2025-04-28 17:05:01,942 - utils.utils - INFO - Episode 65: Reward = 12.80, Cost = 0.00, Comfort = 74.03, Efficiency = 161.54
+2025-04-28 17:05:02,288 - utils.utils - INFO - Episode 66: Reward = 12.22, Cost = 0.00, Comfort = 75.93, Efficiency = 161.50
+2025-04-28 17:05:02,633 - utils.utils - INFO - Episode 67: Reward = 11.94, Cost = 0.00, Comfort = 77.02, Efficiency = 161.50
+2025-04-28 17:05:02,979 - utils.utils - INFO - Episode 68: Reward = 12.10, Cost = 0.00, Comfort = 75.00, Efficiency = 161.50
+2025-04-28 17:05:03,331 - utils.utils - INFO - Episode 69: Reward = 11.34, Cost = 0.00, Comfort = 78.54, Efficiency = 161.78
+2025-04-28 17:05:03,694 - utils.utils - INFO - Training data saved to data/training_data_episode_70.xlsx
+2025-04-28 17:05:03,694 - utils.utils - INFO - Episode 70: Reward = 11.09, Cost = 0.00, Comfort = 77.91, Efficiency = 161.34
+2025-04-28 17:05:04,039 - utils.utils - INFO - Episode 71: Reward = 11.68, Cost = 0.00, Comfort = 76.44, Efficiency = 161.30
+2025-04-28 17:05:04,383 - utils.utils - INFO - Episode 72: Reward = 10.87, Cost = 0.00, Comfort = 80.41, Efficiency = 161.71
+2025-04-28 17:05:04,727 - utils.utils - INFO - Episode 73: Reward = 11.90, Cost = 0.00, Comfort = 77.04, Efficiency = 161.30
+2025-04-28 17:05:05,072 - utils.utils - INFO - Episode 74: Reward = 12.17, Cost = 0.00, Comfort = 76.23, Efficiency = 161.46
+2025-04-28 17:05:05,416 - utils.utils - INFO - Episode 75: Reward = 12.30, Cost = 0.00, Comfort = 74.62, Efficiency = 161.66
+2025-04-28 17:05:05,760 - utils.utils - INFO - Episode 76: Reward = 12.08, Cost = 0.00, Comfort = 75.79, Efficiency = 161.34
+2025-04-28 17:05:06,105 - utils.utils - INFO - Episode 77: Reward = 12.40, Cost = 0.00, Comfort = 75.09, Efficiency = 161.62
+2025-04-28 17:05:06,448 - utils.utils - INFO - Episode 78: Reward = 12.23, Cost = 0.00, Comfort = 75.07, Efficiency = 161.50
+2025-04-28 17:05:06,792 - utils.utils - INFO - Episode 79: Reward = 11.85, Cost = 0.00, Comfort = 76.92, Efficiency = 161.62
+2025-04-28 17:05:07,154 - utils.utils - INFO - Training data saved to data/training_data_episode_80.xlsx
+2025-04-28 17:05:07,154 - utils.utils - INFO - Episode 80: Reward = 10.61, Cost = 0.00, Comfort = 79.72, Efficiency = 161.39
+2025-04-28 17:05:07,499 - utils.utils - INFO - Episode 81: Reward = 11.88, Cost = 0.00, Comfort = 76.64, Efficiency = 161.63
+2025-04-28 17:05:07,843 - utils.utils - INFO - Episode 82: Reward = 12.19, Cost = 0.00, Comfort = 75.42, Efficiency = 161.35
+2025-04-28 17:05:08,199 - utils.utils - INFO - Episode 83: Reward = 11.78, Cost = 0.00, Comfort = 77.14, Efficiency = 161.39
+2025-04-28 17:05:08,544 - utils.utils - INFO - Episode 84: Reward = 11.53, Cost = 0.00, Comfort = 77.35, Efficiency = 161.42
+2025-04-28 17:05:08,889 - utils.utils - INFO - Episode 85: Reward = 12.97, Cost = 0.00, Comfort = 73.04, Efficiency = 161.42
+2025-04-28 17:05:09,232 - utils.utils - INFO - Episode 86: Reward = 12.74, Cost = 0.00, Comfort = 74.63, Efficiency = 161.62
+2025-04-28 17:05:09,576 - utils.utils - INFO - Episode 87: Reward = 11.45, Cost = 0.00, Comfort = 77.99, Efficiency = 161.26
+2025-04-28 17:05:09,920 - utils.utils - INFO - Episode 88: Reward = 12.45, Cost = 0.00, Comfort = 74.78, Efficiency = 161.66
+2025-04-28 17:05:10,261 - utils.utils - INFO - Episode 89: Reward = 11.67, Cost = 0.00, Comfort = 77.17, Efficiency = 161.34
+2025-04-28 17:05:10,625 - utils.utils - INFO - Training data saved to data/training_data_episode_90.xlsx
+2025-04-28 17:05:10,625 - utils.utils - INFO - Episode 90: Reward = 11.84, Cost = 0.00, Comfort = 75.54, Efficiency = 161.27
+2025-04-28 17:05:10,969 - utils.utils - INFO - Episode 91: Reward = 11.22, Cost = 0.00, Comfort = 78.62, Efficiency = 161.51
+2025-04-28 17:05:11,325 - utils.utils - INFO - Episode 92: Reward = 13.43, Cost = 0.00, Comfort = 71.29, Efficiency = 161.34
+2025-04-28 17:05:11,684 - utils.utils - INFO - Episode 93: Reward = 11.23, Cost = 0.00, Comfort = 78.75, Efficiency = 161.50
+2025-04-28 17:05:12,029 - utils.utils - INFO - Episode 94: Reward = 11.52, Cost = 0.00, Comfort = 78.29, Efficiency = 161.55
+2025-04-28 17:05:12,374 - utils.utils - INFO - Episode 95: Reward = 12.84, Cost = 0.00, Comfort = 73.76, Efficiency = 161.34
+2025-04-28 17:05:12,720 - utils.utils - INFO - Episode 96: Reward = 11.99, Cost = 0.00, Comfort = 75.93, Efficiency = 161.35
+2025-04-28 17:05:13,073 - utils.utils - INFO - Episode 97: Reward = 11.20, Cost = 0.00, Comfort = 79.76, Efficiency = 161.66
+2025-04-28 17:05:13,420 - utils.utils - INFO - Episode 98: Reward = 12.97, Cost = 0.00, Comfort = 72.26, Efficiency = 161.26
+2025-04-28 17:05:13,766 - utils.utils - INFO - Episode 99: Reward = 11.41, Cost = 0.00, Comfort = 78.47, Efficiency = 161.50
+2025-04-28 17:05:14,129 - utils.utils - INFO - Training data saved to data/training_data_episode_100.xlsx
+2025-04-28 17:05:14,130 - utils.utils - INFO - Episode 100: Reward = 12.42, Cost = 0.00, Comfort = 74.25, Efficiency = 161.70
+2025-04-28 17:05:14,474 - utils.utils - INFO - Episode 101: Reward = 11.91, Cost = 0.00, Comfort = 76.20, Efficiency = 161.35
+2025-04-28 17:05:14,820 - utils.utils - INFO - Episode 102: Reward = 13.47, Cost = 0.00, Comfort = 70.81, Efficiency = 161.54
+2025-04-28 17:05:15,163 - utils.utils - INFO - Episode 103: Reward = 11.53, Cost = 0.00, Comfort = 77.72, Efficiency = 161.46
+2025-04-28 17:05:15,508 - utils.utils - INFO - Episode 104: Reward = 12.90, Cost = 0.00, Comfort = 73.85, Efficiency = 161.26
+2025-04-28 17:05:15,851 - utils.utils - INFO - Episode 105: Reward = 12.07, Cost = 0.00, Comfort = 75.99, Efficiency = 161.58
+2025-04-28 17:05:16,195 - utils.utils - INFO - Episode 106: Reward = 12.90, Cost = 0.00, Comfort = 72.73, Efficiency = 161.34
+2025-04-28 17:05:16,548 - utils.utils - INFO - Episode 107: Reward = 11.40, Cost = 0.00, Comfort = 76.34, Efficiency = 161.75
+2025-04-28 17:05:16,893 - utils.utils - INFO - Episode 108: Reward = 12.53, Cost = 0.00, Comfort = 75.11, Efficiency = 161.34
+2025-04-28 17:05:17,237 - utils.utils - INFO - Episode 109: Reward = 13.23, Cost = 0.00, Comfort = 72.02, Efficiency = 161.70
+2025-04-28 17:05:17,612 - utils.utils - INFO - Training data saved to data/training_data_episode_110.xlsx
+2025-04-28 17:05:17,612 - utils.utils - INFO - Episode 110: Reward = 11.54, Cost = 0.00, Comfort = 78.53, Efficiency = 161.50
+2025-04-28 17:05:17,959 - utils.utils - INFO - Episode 111: Reward = 11.53, Cost = 0.00, Comfort = 78.58, Efficiency = 161.55
+2025-04-28 17:05:18,349 - utils.utils - INFO - Episode 112: Reward = 14.02, Cost = 0.00, Comfort = 70.40, Efficiency = 161.70
+2025-04-28 17:05:18,697 - utils.utils - INFO - Episode 113: Reward = 10.78, Cost = 0.00, Comfort = 80.11, Efficiency = 161.54
+2025-04-28 17:05:19,044 - utils.utils - INFO - Episode 114: Reward = 10.99, Cost = 0.00, Comfort = 78.16, Efficiency = 161.43
+2025-04-28 17:05:19,391 - utils.utils - INFO - Episode 115: Reward = 10.62, Cost = 0.00, Comfort = 80.86, Efficiency = 161.91
+2025-04-28 17:05:19,735 - utils.utils - INFO - Episode 116: Reward = 11.60, Cost = 0.00, Comfort = 77.81, Efficiency = 161.46
+2025-04-28 17:05:20,082 - utils.utils - INFO - Episode 117: Reward = 12.15, Cost = 0.00, Comfort = 75.76, Efficiency = 161.66
+2025-04-28 17:05:20,431 - utils.utils - INFO - Episode 118: Reward = 11.91, Cost = 0.00, Comfort = 76.45, Efficiency = 161.74
+2025-04-28 17:05:20,776 - utils.utils - INFO - Episode 119: Reward = 12.83, Cost = 0.00, Comfort = 74.24, Efficiency = 161.50
+2025-04-28 17:05:21,149 - utils.utils - INFO - Training data saved to data/training_data_episode_120.xlsx
+2025-04-28 17:05:21,149 - utils.utils - INFO - Episode 120: Reward = 12.57, Cost = 0.00, Comfort = 72.95, Efficiency = 161.26
+2025-04-28 17:05:21,504 - utils.utils - INFO - Episode 121: Reward = 13.14, Cost = 0.00, Comfort = 71.68, Efficiency = 161.46
+2025-04-28 17:05:21,876 - utils.utils - INFO - Episode 122: Reward = 11.49, Cost = 0.00, Comfort = 77.29, Efficiency = 161.38
+2025-04-28 17:05:22,228 - utils.utils - INFO - Episode 123: Reward = 12.18, Cost = 0.00, Comfort = 76.43, Efficiency = 161.54
+2025-04-28 17:05:22,576 - utils.utils - INFO - Episode 124: Reward = 12.24, Cost = 0.00, Comfort = 76.19, Efficiency = 161.74
+2025-04-28 17:05:22,920 - utils.utils - INFO - Episode 125: Reward = 12.93, Cost = 0.00, Comfort = 72.95, Efficiency = 161.34
+2025-04-28 17:05:23,274 - utils.utils - INFO - Episode 126: Reward = 11.85, Cost = 0.00, Comfort = 77.21, Efficiency = 161.34
+2025-04-28 17:05:23,628 - utils.utils - INFO - Episode 127: Reward = 10.84, Cost = 0.00, Comfort = 79.87, Efficiency = 161.50
+2025-04-28 17:05:23,987 - utils.utils - INFO - Episode 128: Reward = 11.69, Cost = 0.00, Comfort = 77.21, Efficiency = 161.54
+2025-04-28 17:05:24,341 - utils.utils - INFO - Episode 129: Reward = 11.64, Cost = 0.00, Comfort = 77.16, Efficiency = 161.71
+2025-04-28 17:05:24,708 - utils.utils - INFO - Training data saved to data/training_data_episode_130.xlsx
+2025-04-28 17:05:24,708 - utils.utils - INFO - Episode 130: Reward = 10.15, Cost = 0.00, Comfort = 82.85, Efficiency = 161.55
+2025-04-28 17:05:25,053 - utils.utils - INFO - Episode 131: Reward = 13.27, Cost = 0.00, Comfort = 73.01, Efficiency = 161.86
+2025-04-28 17:05:25,397 - utils.utils - INFO - Episode 132: Reward = 10.37, Cost = 0.00, Comfort = 82.36, Efficiency = 161.67
+2025-04-28 17:05:25,743 - utils.utils - INFO - Episode 133: Reward = 11.13, Cost = 0.00, Comfort = 78.97, Efficiency = 161.34
+2025-04-28 17:05:26,087 - utils.utils - INFO - Episode 134: Reward = 11.43, Cost = 0.00, Comfort = 77.98, Efficiency = 161.39
+2025-04-28 17:05:26,438 - utils.utils - INFO - Episode 135: Reward = 12.30, Cost = 0.00, Comfort = 74.71, Efficiency = 161.30
+2025-04-28 17:05:26,784 - utils.utils - INFO - Episode 136: Reward = 10.98, Cost = 0.00, Comfort = 79.92, Efficiency = 161.78
+2025-04-28 17:05:27,128 - utils.utils - INFO - Episode 137: Reward = 12.54, Cost = 0.00, Comfort = 74.64, Efficiency = 161.42
+2025-04-28 17:05:27,477 - utils.utils - INFO - Episode 138: Reward = 11.32, Cost = 0.00, Comfort = 78.19, Efficiency = 161.38
+2025-04-28 17:05:27,829 - utils.utils - INFO - Episode 139: Reward = 12.70, Cost = 0.00, Comfort = 73.61, Efficiency = 161.42
+2025-04-28 17:05:28,211 - utils.utils - INFO - Training data saved to data/training_data_episode_140.xlsx
+2025-04-28 17:05:28,211 - utils.utils - INFO - Episode 140: Reward = 10.84, Cost = 0.00, Comfort = 80.25, Efficiency = 161.59
+2025-04-28 17:05:28,557 - utils.utils - INFO - Episode 141: Reward = 12.55, Cost = 0.00, Comfort = 74.62, Efficiency = 161.42
+2025-04-28 17:05:28,907 - utils.utils - INFO - Episode 142: Reward = 12.27, Cost = 0.00, Comfort = 75.16, Efficiency = 161.34
+2025-04-28 17:05:29,275 - utils.utils - INFO - Episode 143: Reward = 12.20, Cost = 0.00, Comfort = 76.13, Efficiency = 161.42
+2025-04-28 17:05:29,633 - utils.utils - INFO - Episode 144: Reward = 11.33, Cost = 0.00, Comfort = 78.53, Efficiency = 161.46
+2025-04-28 17:05:29,988 - utils.utils - INFO - Episode 145: Reward = 12.80, Cost = 0.00, Comfort = 73.69, Efficiency = 161.26
+2025-04-28 17:05:30,337 - utils.utils - INFO - Episode 146: Reward = 12.93, Cost = 0.00, Comfort = 72.77, Efficiency = 161.54
+2025-04-28 17:05:30,683 - utils.utils - INFO - Episode 147: Reward = 12.00, Cost = 0.00, Comfort = 76.82, Efficiency = 161.22
+2025-04-28 17:05:31,029 - utils.utils - INFO - Episode 148: Reward = 10.58, Cost = 0.00, Comfort = 81.32, Efficiency = 161.63
+2025-04-28 17:05:31,374 - utils.utils - INFO - Episode 149: Reward = 12.59, Cost = 0.00, Comfort = 73.72, Efficiency = 161.30
+2025-04-28 17:05:31,743 - utils.utils - INFO - Training data saved to data/training_data_episode_150.xlsx
+2025-04-28 17:05:31,743 - utils.utils - INFO - Episode 150: Reward = 12.61, Cost = 0.00, Comfort = 74.01, Efficiency = 161.58
+2025-04-28 17:05:32,089 - utils.utils - INFO - Episode 151: Reward = 11.46, Cost = 0.00, Comfort = 77.51, Efficiency = 161.34
+2025-04-28 17:05:32,433 - utils.utils - INFO - Episode 152: Reward = 11.26, Cost = 0.00, Comfort = 78.65, Efficiency = 161.27
+2025-04-28 17:05:32,778 - utils.utils - INFO - Episode 153: Reward = 11.42, Cost = 0.00, Comfort = 77.54, Efficiency = 161.43
+2025-04-28 17:05:33,133 - utils.utils - INFO - Episode 154: Reward = 13.11, Cost = 0.00, Comfort = 72.58, Efficiency = 161.66
+2025-04-28 17:05:33,479 - utils.utils - INFO - Episode 155: Reward = 10.83, Cost = 0.00, Comfort = 80.19, Efficiency = 161.42
+2025-04-28 17:05:33,861 - utils.utils - INFO - Episode 156: Reward = 11.39, Cost = 0.00, Comfort = 77.72, Efficiency = 161.51
+2025-04-28 17:05:34,208 - utils.utils - INFO - Episode 157: Reward = 12.66, Cost = 0.00, Comfort = 74.93, Efficiency = 161.70
+2025-04-28 17:05:34,566 - utils.utils - INFO - Episode 158: Reward = 11.53, Cost = 0.00, Comfort = 77.26, Efficiency = 161.30
+2025-04-28 17:05:34,914 - utils.utils - INFO - Episode 159: Reward = 11.84, Cost = 0.00, Comfort = 76.95, Efficiency = 161.38
+2025-04-28 17:05:35,281 - utils.utils - INFO - Training data saved to data/training_data_episode_160.xlsx
+2025-04-28 17:05:35,281 - utils.utils - INFO - Episode 160: Reward = 12.79, Cost = 0.00, Comfort = 73.72, Efficiency = 161.30
+2025-04-28 17:05:35,628 - utils.utils - INFO - Episode 161: Reward = 12.97, Cost = 0.00, Comfort = 73.04, Efficiency = 161.66
+2025-04-28 17:05:35,973 - utils.utils - INFO - Episode 162: Reward = 11.79, Cost = 0.00, Comfort = 76.29, Efficiency = 161.66
+2025-04-28 17:05:36,319 - utils.utils - INFO - Episode 163: Reward = 12.29, Cost = 0.00, Comfort = 75.71, Efficiency = 161.50
+2025-04-28 17:05:36,672 - utils.utils - INFO - Episode 164: Reward = 11.40, Cost = 0.00, Comfort = 78.41, Efficiency = 161.38
+2025-04-28 17:05:37,026 - utils.utils - INFO - Episode 165: Reward = 11.77, Cost = 0.00, Comfort = 77.23, Efficiency = 161.42
+2025-04-28 17:05:37,388 - utils.utils - INFO - Episode 166: Reward = 11.15, Cost = 0.00, Comfort = 78.51, Efficiency = 161.54
+2025-04-28 17:05:37,756 - utils.utils - INFO - Episode 167: Reward = 10.40, Cost = 0.00, Comfort = 81.40, Efficiency = 161.34
+2025-04-28 17:05:38,132 - utils.utils - INFO - Episode 168: Reward = 11.63, Cost = 0.00, Comfort = 77.47, Efficiency = 161.38
+2025-04-28 17:05:38,487 - utils.utils - INFO - Episode 169: Reward = 11.86, Cost = 0.00, Comfort = 76.95, Efficiency = 161.46
+2025-04-28 17:05:38,867 - utils.utils - INFO - Training data saved to data/training_data_episode_170.xlsx
+2025-04-28 17:05:38,867 - utils.utils - INFO - Episode 170: Reward = 10.49, Cost = 0.00, Comfort = 80.94, Efficiency = 161.63
+2025-04-28 17:05:39,219 - utils.utils - INFO - Episode 171: Reward = 12.58, Cost = 0.00, Comfort = 74.46, Efficiency = 161.86
+2025-04-28 17:05:39,564 - utils.utils - INFO - Episode 172: Reward = 12.41, Cost = 0.00, Comfort = 75.41, Efficiency = 161.66
+2025-04-28 17:05:39,921 - utils.utils - INFO - Episode 173: Reward = 13.21, Cost = 0.00, Comfort = 72.30, Efficiency = 161.50
+2025-04-28 17:05:40,277 - utils.utils - INFO - Episode 174: Reward = 12.26, Cost = 0.00, Comfort = 75.79, Efficiency = 161.50
+2025-04-28 17:05:40,630 - utils.utils - INFO - Episode 175: Reward = 12.25, Cost = 0.00, Comfort = 74.32, Efficiency = 161.22
+2025-04-28 17:05:40,987 - utils.utils - INFO - Episode 176: Reward = 12.21, Cost = 0.00, Comfort = 74.88, Efficiency = 161.62
+2025-04-28 17:05:41,337 - utils.utils - INFO - Episode 177: Reward = 11.58, Cost = 0.00, Comfort = 76.96, Efficiency = 161.10
+2025-04-28 17:05:41,682 - utils.utils - INFO - Episode 178: Reward = 11.94, Cost = 0.00, Comfort = 74.97, Efficiency = 161.42
+2025-04-28 17:05:42,027 - utils.utils - INFO - Episode 179: Reward = 12.33, Cost = 0.00, Comfort = 74.63, Efficiency = 161.59
+2025-04-28 17:05:42,395 - utils.utils - INFO - Training data saved to data/training_data_episode_180.xlsx
+2025-04-28 17:05:42,395 - utils.utils - INFO - Episode 180: Reward = 12.16, Cost = 0.00, Comfort = 76.03, Efficiency = 161.86
+2025-04-28 17:05:42,740 - utils.utils - INFO - Episode 181: Reward = 12.51, Cost = 0.00, Comfort = 75.01, Efficiency = 161.30
+2025-04-28 17:05:43,096 - utils.utils - INFO - Episode 182: Reward = 12.43, Cost = 0.00, Comfort = 75.09, Efficiency = 161.54
+2025-04-28 17:05:43,441 - utils.utils - INFO - Episode 183: Reward = 12.84, Cost = 0.00, Comfort = 73.09, Efficiency = 161.58
+2025-04-28 17:05:43,786 - utils.utils - INFO - Episode 184: Reward = 12.73, Cost = 0.00, Comfort = 73.70, Efficiency = 161.46
+2025-04-28 17:05:44,130 - utils.utils - INFO - Episode 185: Reward = 11.77, Cost = 0.00, Comfort = 76.94, Efficiency = 161.50
+2025-04-28 17:05:44,475 - utils.utils - INFO - Episode 186: Reward = 12.62, Cost = 0.00, Comfort = 73.88, Efficiency = 161.66
+2025-04-28 17:05:44,818 - utils.utils - INFO - Episode 187: Reward = 12.53, Cost = 0.00, Comfort = 74.50, Efficiency = 161.42
+2025-04-28 17:05:45,163 - utils.utils - INFO - Episode 188: Reward = 10.96, Cost = 0.00, Comfort = 79.65, Efficiency = 161.30
+2025-04-28 17:05:45,507 - utils.utils - INFO - Episode 189: Reward = 12.66, Cost = 0.00, Comfort = 74.32, Efficiency = 161.55
+2025-04-28 17:05:45,873 - utils.utils - INFO - Training data saved to data/training_data_episode_190.xlsx
+2025-04-28 17:05:45,873 - utils.utils - INFO - Episode 190: Reward = 13.27, Cost = 0.00, Comfort = 72.36, Efficiency = 161.62
+2025-04-28 17:05:46,220 - utils.utils - INFO - Episode 191: Reward = 12.45, Cost = 0.00, Comfort = 74.42, Efficiency = 161.62
+2025-04-28 17:05:46,563 - utils.utils - INFO - Episode 192: Reward = 12.51, Cost = 0.00, Comfort = 72.82, Efficiency = 161.27
+2025-04-28 17:05:46,907 - utils.utils - INFO - Episode 193: Reward = 13.85, Cost = 0.00, Comfort = 70.18, Efficiency = 161.54
+2025-04-28 17:05:47,253 - utils.utils - INFO - Episode 194: Reward = 12.18, Cost = 0.00, Comfort = 75.55, Efficiency = 161.46
+2025-04-28 17:05:47,597 - utils.utils - INFO - Episode 195: Reward = 10.84, Cost = 0.00, Comfort = 80.12, Efficiency = 161.38
+2025-04-28 17:05:47,943 - utils.utils - INFO - Episode 196: Reward = 13.00, Cost = 0.00, Comfort = 71.84, Efficiency = 161.50
+2025-04-28 17:05:48,298 - utils.utils - INFO - Episode 197: Reward = 11.55, Cost = 0.00, Comfort = 77.29, Efficiency = 161.19
+2025-04-28 17:05:48,646 - utils.utils - INFO - Episode 198: Reward = 12.43, Cost = 0.00, Comfort = 75.11, Efficiency = 161.59
+2025-04-28 17:05:48,993 - utils.utils - INFO - Episode 199: Reward = 10.03, Cost = 0.00, Comfort = 82.55, Efficiency = 161.47
+2025-04-28 17:05:49,360 - utils.utils - INFO - Training data saved to data/training_data_episode_200.xlsx
+2025-04-28 17:05:49,360 - utils.utils - INFO - Episode 200: Reward = 13.21, Cost = 0.00, Comfort = 72.70, Efficiency = 161.58
+2025-04-28 17:05:49,706 - utils.utils - INFO - Episode 201: Reward = 11.54, Cost = 0.00, Comfort = 77.56, Efficiency = 161.55
+2025-04-28 17:05:50,089 - utils.utils - INFO - Episode 202: Reward = 10.72, Cost = 0.00, Comfort = 80.91, Efficiency = 161.23
+2025-04-28 17:05:50,434 - utils.utils - INFO - Episode 203: Reward = 11.55, Cost = 0.00, Comfort = 76.54, Efficiency = 161.54
+2025-04-28 17:05:50,780 - utils.utils - INFO - Episode 204: Reward = 11.27, Cost = 0.00, Comfort = 79.04, Efficiency = 161.91
+2025-04-28 17:05:51,127 - utils.utils - INFO - Episode 205: Reward = 11.98, Cost = 0.00, Comfort = 74.68, Efficiency = 161.43
+2025-04-28 17:05:51,474 - utils.utils - INFO - Episode 206: Reward = 11.86, Cost = 0.00, Comfort = 76.98, Efficiency = 161.51
+2025-04-28 17:05:51,820 - utils.utils - INFO - Episode 207: Reward = 11.37, Cost = 0.00, Comfort = 77.57, Efficiency = 161.46
+2025-04-28 17:05:52,164 - utils.utils - INFO - Episode 208: Reward = 12.38, Cost = 0.00, Comfort = 75.11, Efficiency = 161.58
+2025-04-28 17:05:52,508 - utils.utils - INFO - Episode 209: Reward = 12.80, Cost = 0.00, Comfort = 72.88, Efficiency = 161.82
+2025-04-28 17:05:52,875 - utils.utils - INFO - Training data saved to data/training_data_episode_210.xlsx
+2025-04-28 17:05:52,875 - utils.utils - INFO - Episode 210: Reward = 11.18, Cost = 0.00, Comfort = 78.79, Efficiency = 161.35
+2025-04-28 17:05:53,226 - utils.utils - INFO - Episode 211: Reward = 11.70, Cost = 0.00, Comfort = 77.70, Efficiency = 161.55
+2025-04-28 17:05:53,573 - utils.utils - INFO - Episode 212: Reward = 10.26, Cost = 0.00, Comfort = 82.27, Efficiency = 161.71
+2025-04-28 17:05:53,916 - utils.utils - INFO - Episode 213: Reward = 11.40, Cost = 0.00, Comfort = 77.53, Efficiency = 161.31
+2025-04-28 17:05:54,261 - utils.utils - INFO - Episode 214: Reward = 12.77, Cost = 0.00, Comfort = 74.09, Efficiency = 161.50
+2025-04-28 17:05:54,607 - utils.utils - INFO - Episode 215: Reward = 11.38, Cost = 0.00, Comfort = 78.95, Efficiency = 161.58
+2025-04-28 17:05:54,952 - utils.utils - INFO - Episode 216: Reward = 12.98, Cost = 0.00, Comfort = 72.33, Efficiency = 161.66
+2025-04-28 17:05:55,297 - utils.utils - INFO - Episode 217: Reward = 12.43, Cost = 0.00, Comfort = 75.56, Efficiency = 161.74
+2025-04-28 17:05:55,643 - utils.utils - INFO - Episode 218: Reward = 12.81, Cost = 0.00, Comfort = 74.29, Efficiency = 161.50
+2025-04-28 17:05:55,987 - utils.utils - INFO - Episode 219: Reward = 12.58, Cost = 0.00, Comfort = 74.51, Efficiency = 161.66
+2025-04-28 17:05:56,355 - utils.utils - INFO - Training data saved to data/training_data_episode_220.xlsx
+2025-04-28 17:05:56,355 - utils.utils - INFO - Episode 220: Reward = 11.85, Cost = 0.00, Comfort = 76.59, Efficiency = 161.38
+2025-04-28 17:05:56,702 - utils.utils - INFO - Episode 221: Reward = 12.94, Cost = 0.00, Comfort = 73.09, Efficiency = 161.34
+2025-04-28 17:05:57,047 - utils.utils - INFO - Episode 222: Reward = 11.04, Cost = 0.00, Comfort = 78.81, Efficiency = 161.66
+2025-04-28 17:05:57,390 - utils.utils - INFO - Episode 223: Reward = 11.34, Cost = 0.00, Comfort = 78.88, Efficiency = 161.51
+2025-04-28 17:05:57,737 - utils.utils - INFO - Episode 224: Reward = 13.13, Cost = 0.00, Comfort = 72.06, Efficiency = 161.26
+2025-04-28 17:05:58,090 - utils.utils - INFO - Episode 225: Reward = 13.11, Cost = 0.00, Comfort = 73.15, Efficiency = 161.30
+2025-04-28 17:05:58,436 - utils.utils - INFO - Episode 226: Reward = 12.43, Cost = 0.00, Comfort = 74.66, Efficiency = 161.66
+2025-04-28 17:05:58,781 - utils.utils - INFO - Episode 227: Reward = 12.38, Cost = 0.00, Comfort = 75.54, Efficiency = 161.70
+2025-04-28 17:05:59,127 - utils.utils - INFO - Episode 228: Reward = 11.30, Cost = 0.00, Comfort = 78.47, Efficiency = 161.46
+2025-04-28 17:05:59,472 - utils.utils - INFO - Episode 229: Reward = 11.60, Cost = 0.00, Comfort = 78.09, Efficiency = 161.39
+2025-04-28 17:05:59,844 - utils.utils - INFO - Training data saved to data/training_data_episode_230.xlsx
+2025-04-28 17:05:59,844 - utils.utils - INFO - Episode 230: Reward = 12.89, Cost = 0.00, Comfort = 73.19, Efficiency = 161.50
+2025-04-28 17:06:00,215 - utils.utils - INFO - Episode 231: Reward = 10.56, Cost = 0.00, Comfort = 81.23, Efficiency = 161.67
+2025-04-28 17:06:00,559 - utils.utils - INFO - Episode 232: Reward = 12.50, Cost = 0.00, Comfort = 74.21, Efficiency = 161.30
+2025-04-28 17:06:00,905 - utils.utils - INFO - Episode 233: Reward = 11.09, Cost = 0.00, Comfort = 79.23, Efficiency = 161.54
+2025-04-28 17:06:01,250 - utils.utils - INFO - Episode 234: Reward = 10.51, Cost = 0.00, Comfort = 80.79, Efficiency = 161.50
+2025-04-28 17:06:01,596 - utils.utils - INFO - Episode 235: Reward = 12.36, Cost = 0.00, Comfort = 75.33, Efficiency = 161.54
+2025-04-28 17:06:01,943 - utils.utils - INFO - Episode 236: Reward = 11.62, Cost = 0.00, Comfort = 77.04, Efficiency = 161.43
+2025-04-28 17:06:02,295 - utils.utils - INFO - Episode 237: Reward = 12.81, Cost = 0.00, Comfort = 73.96, Efficiency = 161.22
+2025-04-28 17:06:02,641 - utils.utils - INFO - Episode 238: Reward = 12.86, Cost = 0.00, Comfort = 74.15, Efficiency = 161.54
+2025-04-28 17:06:02,985 - utils.utils - INFO - Episode 239: Reward = 13.66, Cost = 0.00, Comfort = 71.01, Efficiency = 161.34
+2025-04-28 17:06:03,365 - utils.utils - INFO - Training data saved to data/training_data_episode_240.xlsx
+2025-04-28 17:06:03,365 - utils.utils - INFO - Early stopping triggered
+2025-04-28 17:06:03,380 - utils.utils - INFO - Training completed

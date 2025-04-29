@@ -6,6 +6,7 @@
     <title>Smart Home Energy Management Dashboard</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/chart.js@3.7.0/dist/chart.min.css" rel="stylesheet">
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
     <style>
         .metric-card {
             border-radius: 10px;
@@ -39,101 +40,295 @@
             padding: 5px;
             border-bottom: 1px solid #dee2e6;
         }
+        .log-entry.training {
+            color: #0d6efd;
+        }
+        .log-entry.test {
+            color: #198754;
+        }
+        .log-entry.analyzer {
+            color: #dc3545;
+        }
+        .device-schedule {
+            margin-bottom: 20px;
+        }
+        .detailed-output {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .output-section {
+            margin-bottom: 30px;
+        }
+        .output-title {
+            color: #0d6efd;
+            margin-bottom: 15px;
+        }
+        .metric-details {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        .process-status {
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        .status-running {
+            background-color: #d1e7dd;
+            color: #0f5132;
+        }
+        .status-stopped {
+            background-color: #f8d7da;
+            color: #842029;
+        }
+        .mode-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border-radius: 10px;
+            background-color: #f8f9fa;
+        }
+        .mode-title {
+            color: #0d6efd;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #dee2e6;
+        }
     </style>
 </head>
 <body>
     <div class="container-fluid py-4">
         <h1 class="text-center mb-4">Smart Home Energy Management Dashboard</h1>
         
-        <!-- Training Controls -->
+        <!-- Process Status and Controls -->
         <div class="row mb-4">
+            <div class="col-12">
+                <div class="process-status" id="process-status">
+                    <h4>Process Status</h4>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <h5>Training: <span id="training-status">Not Running</span></h5>
+                        </div>
+                        <div class="col-md-4">
+                            <h5>Test: <span id="test-status">Not Running</span></h5>
+                        </div>
+                        <div class="col-md-4">
+                            <h5>Analyzer: <span id="analyzer-status">Not Running</span></h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
             <div class="col-12 text-center">
-                <button id="start-training" class="btn btn-primary me-2">Start Training</button>
-                <button id="stop-training" class="btn btn-danger">Stop Training</button>
-            </div>
-        </div>
-
-        <!-- Real-time Metrics -->
-        <div class="row mb-4">
-            <div class="col-md-3">
-                <div class="metric-card bg-light">
-                    <div class="metric-value" id="reward-value">-</div>
-                    <div class="metric-label">Reward</div>
+                <div class="btn-group me-2">
+                    <button id="start-training" class="btn btn-primary">Start Training</button>
+                    <button id="stop-training" class="btn btn-danger">Stop Training</button>
                 </div>
-            </div>
-            <div class="col-md-3">
-                <div class="metric-card bg-light">
-                    <div class="metric-value" id="cost-value">-</div>
-                    <div class="metric-label">Cost</div>
+                <div class="btn-group me-2">
+                    <button id="start-test" class="btn btn-success">Start Test</button>
+                    <button id="stop-test" class="btn btn-danger">Stop Test</button>
                 </div>
-            </div>
-            <div class="col-md-3">
-                <div class="metric-card bg-light">
-                    <div class="metric-value" id="comfort-value">-</div>
-                    <div class="metric-label">Comfort</div>
-                </div>
-            </div>
-            <div class="col-md-3">
-                <div class="metric-card bg-light">
-                    <div class="metric-value" id="efficiency-value">-</div>
-                    <div class="metric-label">Efficiency</div>
+                <div class="btn-group">
+                    <button id="start-analyzer" class="btn btn-warning">Start Analyzer</button>
+                    <button id="stop-analyzer" class="btn btn-danger">Stop Analyzer</button>
                 </div>
             </div>
         </div>
 
-        <!-- Charts and Logs -->
-        <div class="row">
-            <div class="col-md-8">
-                <div class="row">
-                    <div class="col-md-6">
-                        <div class="card">
-                            <div class="card-body">
-                                <h5 class="card-title">Reward History</h5>
-                                <div class="chart-container">
-                                    <canvas id="reward-chart"></canvas>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="card">
-                            <div class="card-body">
-                                <h5 class="card-title">Cost History</h5>
-                                <div class="chart-container">
-                                    <canvas id="cost-chart"></canvas>
-                                </div>
-                            </div>
+        <!-- Training Mode Section -->
+        <div class="mode-section">
+            <h3 class="mode-title">Training Mode</h3>
+            
+            <!-- Real-time Metrics with Details -->
+            <div class="row mb-4">
+                <div class="col-md-3">
+                    <div class="metric-card bg-light">
+                        <div class="metric-value" id="reward-value">-</div>
+                        <div class="metric-label">Reward</div>
+                        <div class="metric-details" id="reward-details">
+                            Current episode reward and trend
                         </div>
                     </div>
                 </div>
-                <div class="row mt-4">
-                    <div class="col-md-6">
-                        <div class="card">
-                            <div class="card-body">
-                                <h5 class="card-title">Comfort History</h5>
-                                <div class="chart-container">
-                                    <canvas id="comfort-chart"></canvas>
-                                </div>
-                            </div>
+                <div class="col-md-3">
+                    <div class="metric-card bg-light">
+                        <div class="metric-value" id="cost-value">-</div>
+                        <div class="metric-label">Cost</div>
+                        <div class="metric-details" id="cost-details">
+                            Energy cost per episode
                         </div>
                     </div>
-                    <div class="col-md-6">
-                        <div class="card">
-                            <div class="card-body">
-                                <h5 class="card-title">Efficiency History</h5>
-                                <div class="chart-container">
-                                    <canvas id="efficiency-chart"></canvas>
+                </div>
+                <div class="col-md-3">
+                    <div class="metric-card bg-light">
+                        <div class="metric-value" id="comfort-value">-</div>
+                        <div class="metric-label">Comfort</div>
+                        <div class="metric-details" id="comfort-details">
+                            User comfort level (0-1)
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="metric-card bg-light">
+                        <div class="metric-value" id="efficiency-value">-</div>
+                        <div class="metric-label">Efficiency</div>
+                        <div class="metric-details" id="efficiency-details">
+                            Energy efficiency score
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Training Progress Details -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="detailed-output">
+                        <h3 class="output-title">Training Progress Details</h3>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5>Episode Information</h5>
+                                <div id="episode-details">
+                                    <p>Current Episode: <span id="current-episode">-</span></p>
+                                    <p>Total Episodes: <span id="total-episodes">-</span></p>
+                                    <p>Best Episode: <span id="best-episode">-</span></p>
+                                    <p>Best Reward: <span id="best-reward">-</span></p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <h5>Model Performance</h5>
+                                <div id="model-performance">
+                                    <p>Average Reward: <span id="avg-reward">-</span></p>
+                                    <p>Learning Rate: <span id="learning-rate">-</span></p>
+                                    <p>Exploration Rate: <span id="exploration-rate">-</span></p>
+                                    <p>Training Time: <span id="training-time">-</span></p>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="col-md-4">
-                <div class="card">
-                    <div class="card-body">
-                        <h5 class="card-title">Training Logs</h5>
-                        <div class="log-container" id="log-container"></div>
+
+            <!-- Training Charts -->
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">Reward History</h5>
+                                    <div class="chart-container">
+                                        <canvas id="reward-chart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">Cost History</h5>
+                                    <div class="chart-container">
+                                        <canvas id="cost-chart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">Comfort History</h5>
+                                    <div class="chart-container">
+                                        <canvas id="comfort-chart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">Efficiency History</h5>
+                                    <div class="chart-container">
+                                        <canvas id="efficiency-chart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Training Logs</h5>
+                            <div class="log-container" id="training-logs"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Test Mode Section -->
+        <div class="mode-section">
+            <h3 class="mode-title">Test Mode</h3>
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Test Results</h5>
+                            <div id="test-results" class="chart-container"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Test Logs</h5>
+                            <div class="log-container" id="test-logs"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analyzer Mode Section -->
+        <div class="mode-section">
+            <h3 class="mode-title">Model Analyzer</h3>
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">Device Usage Schedules</h5>
+                                    <div id="deviceSchedules" class="chart-container"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">Environment States</h5>
+                                    <div id="environmentStates" class="chart-container"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">Performance Metrics</h5>
+                                    <div id="performanceMetrics" class="chart-container"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Analyzer Logs</h5>
+                            <div class="log-container" id="analyzer-logs"></div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -233,94 +428,229 @@
             })
         };
 
-        // Update metrics display
+        // Function to update metrics
         function updateMetrics(data) {
             document.getElementById('reward-value').textContent = data.reward.toFixed(2);
             document.getElementById('cost-value').textContent = data.cost.toFixed(2);
-            document.getElementById('comfort-value').textContent = (data.comfort * 100).toFixed(1) + '%';
-            document.getElementById('efficiency-value').textContent = (data.efficiency * 100).toFixed(1) + '%';
+            document.getElementById('comfort-value').textContent = data.comfort.toFixed(2);
+            document.getElementById('efficiency-value').textContent = data.efficiency.toFixed(2);
+            
+            // Update metric details
+            document.getElementById('reward-details').textContent = `Current: ${data.reward.toFixed(2)}`;
+            document.getElementById('cost-details').textContent = `Current: ${data.cost.toFixed(2)}`;
+            document.getElementById('comfort-details').textContent = `Current: ${data.comfort.toFixed(2)}`;
+            document.getElementById('efficiency-details').textContent = `Current: ${data.efficiency.toFixed(2)}`;
         }
 
-        // Update charts
+        // Function to update process status
+        function updateProcessStatus(data) {
+            document.getElementById('training-status').textContent = data.training ? 'Running' : 'Stopped';
+            document.getElementById('test-status').textContent = data.test ? 'Running' : 'Stopped';
+            document.getElementById('analyzer-status').textContent = data.analyzer ? 'Running' : 'Stopped';
+        }
+
+        // Function to update episode details
+        function updateEpisodeDetails(data) {
+            document.getElementById('current-episode').textContent = data.currentEpisode;
+            document.getElementById('total-episodes').textContent = data.totalEpisodes;
+            document.getElementById('best-episode').textContent = data.bestEpisode;
+            document.getElementById('best-reward').textContent = data.bestReward.toFixed(2);
+        }
+
+        // Function to update model performance
+        function updateModelPerformance(data) {
+            document.getElementById('avg-reward').textContent = data.avgReward.toFixed(2);
+            document.getElementById('learning-rate').textContent = data.learningRate.toFixed(6);
+            document.getElementById('exploration-rate').textContent = data.explorationRate.toFixed(4);
+            document.getElementById('training-time').textContent = data.trainingTime;
+        }
+
+        // Function to update charts
         function updateCharts(history) {
-            if (history.episodes.length === 0) return;
-            
             charts.reward.data.labels = history.episodes;
             charts.reward.data.datasets[0].data = history.rewards;
             charts.reward.update();
-            
+
             charts.cost.data.labels = history.episodes;
             charts.cost.data.datasets[0].data = history.costs;
             charts.cost.update();
-            
+
             charts.comfort.data.labels = history.episodes;
             charts.comfort.data.datasets[0].data = history.comfort;
             charts.comfort.update();
-            
+
             charts.efficiency.data.labels = history.episodes;
             charts.efficiency.data.datasets[0].data = history.efficiency;
             charts.efficiency.update();
         }
 
-        // Update logs
+        // Function to update logs
         function updateLogs(logs) {
-            const container = document.getElementById('log-container');
+            const trainingLogs = document.getElementById('training-logs');
+            const testLogs = document.getElementById('test-logs');
+            const analyzerLogs = document.getElementById('analyzer-logs');
+            
+            trainingLogs.innerHTML = '';
+            testLogs.innerHTML = '';
+            analyzerLogs.innerHTML = '';
+            
             logs.forEach(log => {
-                const entry = document.createElement('div');
-                entry.className = 'log-entry';
-                entry.textContent = log;
-                container.appendChild(entry);
+                const logEntry = document.createElement('div');
+                logEntry.className = 'log-entry';
+                
+                if (log.startsWith('[TRAINING]')) {
+                    logEntry.classList.add('training');
+                    logEntry.textContent = log.replace('[TRAINING]', '');
+                    trainingLogs.appendChild(logEntry);
+                } else if (log.startsWith('[TEST]')) {
+                    logEntry.classList.add('test');
+                    logEntry.textContent = log.replace('[TEST]', '');
+                    testLogs.appendChild(logEntry);
+                } else if (log.startsWith('[ANALYZER]')) {
+                    logEntry.classList.add('analyzer');
+                    logEntry.textContent = log.replace('[ANALYZER]', '');
+                    analyzerLogs.appendChild(logEntry);
+                }
             });
-            container.scrollTop = container.scrollHeight;
+            
+            trainingLogs.scrollTop = trainingLogs.scrollHeight;
+            testLogs.scrollTop = testLogs.scrollHeight;
+            analyzerLogs.scrollTop = analyzerLogs.scrollHeight;
         }
 
-        // Fetch data periodically
+        // Function to fetch and update data
         function fetchData() {
+            // Fetch process status
+            fetch('/api/process_status')
+                .then(response => response.json())
+                .then(data => updateProcessStatus(data));
+
             // Fetch metrics
             fetch('/api/metrics')
                 .then(response => response.json())
-                .then(data => {
-                    updateMetrics(data);
-                })
-                .catch(error => console.error('Error fetching metrics:', error));
+                .then(data => updateMetrics(data));
 
             // Fetch training history
             fetch('/api/training_history')
                 .then(response => response.json())
-                .then(data => {
-                    updateCharts(data);
-                })
-                .catch(error => console.error('Error fetching training history:', error));
+                .then(data => updateCharts(data));
 
             // Fetch logs
             fetch('/api/logs')
                 .then(response => response.json())
+                .then(data => updateLogs(data));
+
+            // Fetch device schedules
+            fetch('/api/device_schedules')
+                .then(response => response.json())
                 .then(data => {
-                    updateLogs(data);
-                })
-                .catch(error => console.error('Error fetching logs:', error));
+                    const traces = Object.entries(data).map(([device, schedule]) => ({
+                        name: device,
+                        y: schedule,
+                        type: 'bar'
+                    }));
+                    Plotly.newPlot('deviceSchedules', traces, {
+                        title: 'Device Usage Schedule',
+                        barmode: 'stack'
+                    });
+                });
+
+            // Fetch environment states
+            fetch('/api/environment_states')
+                .then(response => response.json())
+                .then(data => {
+                    const traces = Object.entries(data).map(([key, values]) => ({
+                        name: key,
+                        y: values,
+                        type: 'line'
+                    }));
+                    Plotly.newPlot('environmentStates', traces, {
+                        title: 'Environment States'
+                    });
+                });
+
+            // Fetch performance metrics
+            fetch('/api/performance_metrics')
+                .then(response => response.json())
+                .then(data => {
+                    const traces = Object.entries(data).map(([metric, value]) => ({
+                        name: metric,
+                        value: value,
+                        type: 'indicator',
+                        mode: 'gauge+number'
+                    }));
+                    Plotly.newPlot('performanceMetrics', traces, {
+                        title: 'Model Performance Metrics'
+                    });
+                });
         }
 
-        // Start periodic updates
-        setInterval(fetchData, 1000);
-
-        // Training control buttons
+        // Set up event listeners for process controls
         document.getElementById('start-training').addEventListener('click', () => {
             fetch('/api/start_training')
                 .then(response => response.json())
-                .then(data => console.log('Training started:', data))
-                .catch(error => console.error('Error starting training:', error));
+                .then(data => {
+                    if (data.status === 'started') {
+                        updateProcessStatus({ training: true });
+                    }
+                });
         });
 
         document.getElementById('stop-training').addEventListener('click', () => {
             fetch('/api/stop_training')
                 .then(response => response.json())
-                .then(data => console.log('Training stopped:', data))
-                .catch(error => console.error('Error stopping training:', error));
+                .then(data => {
+                    if (data.status === 'stopped') {
+                        updateProcessStatus({ training: false });
+                    }
+                });
+        });
+
+        document.getElementById('start-test').addEventListener('click', () => {
+            fetch('/api/start_test')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'started') {
+                        updateProcessStatus({ test: true });
+                    }
+                });
+        });
+
+        document.getElementById('stop-test').addEventListener('click', () => {
+            fetch('/api/stop_test')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'stopped') {
+                        updateProcessStatus({ test: false });
+                    }
+                });
+        });
+
+        document.getElementById('start-analyzer').addEventListener('click', () => {
+            fetch('/api/start_analyzer')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'started') {
+                        updateProcessStatus({ analyzer: true });
+                    }
+                });
+        });
+
+        document.getElementById('stop-analyzer').addEventListener('click', () => {
+            fetch('/api/stop_analyzer')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'stopped') {
+                        updateProcessStatus({ analyzer: false });
+                    }
+                });
         });
 
         // Initial data fetch
         fetchData();
+
+        // Set up periodic data refresh
+        setInterval(fetchData, 5000);
     </script>
 </body>
 </html> 

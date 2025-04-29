@@ -99,62 +99,48 @@ class OUNoise:
 class DDPGAgent:
     """DDPG agent implementation."""
     
-    def __init__(
-        self,
-        state_dim: int,
-        action_dim: int,
-        hidden_dim: int = 256,
-        config: Optional[Config] = None
-    ):
+    def __init__(self, state_dim: int, action_dim: int, hidden_dim: int, config: Config):
         self.state_dim = state_dim
         self.action_dim = action_dim
-        self.gamma = config.GAMMA if config else 0.99
-        self.tau = config.TAU if config else 0.001
-        self.batch_size = config.BATCH_SIZE if config else 64
+        self.hidden_dim = hidden_dim
+        self.config = config
+        self.device = config.DEVICE
         
         # Initialize networks
-        self.actor = Actor(state_dim, action_dim, hidden_dim)
-        self.actor_target = Actor(state_dim, action_dim, hidden_dim)
-        self.actor_target.load_state_dict(self.actor.state_dict())
-        
-        self.critic = Critic(state_dim, action_dim, hidden_dim)
-        self.critic_target = Critic(state_dim, action_dim, hidden_dim)
-        self.critic_target.load_state_dict(self.critic.state_dict())
+        self.actor = Actor(state_dim, action_dim, hidden_dim).to(self.device)
+        self.critic = Critic(state_dim, action_dim, hidden_dim).to(self.device)
+        self.actor_target = Actor(state_dim, action_dim, hidden_dim).to(self.device)
+        self.critic_target = Critic(state_dim, action_dim, hidden_dim).to(self.device)
         
         # Initialize optimizers
-        self.actor_optimizer = optim.Adam(
-            self.actor.parameters(),
-            lr=config.ACTOR_LR if config else 1e-4
-        )
-        self.critic_optimizer = optim.Adam(
-            self.critic.parameters(),
-            lr=config.CRITIC_LR if config else 1e-3
-        )
+        self.actor_optimizer = optim.Adam(self.actor.parameters(), lr=config.ACTOR_LR)
+        self.critic_optimizer = optim.Adam(self.critic.parameters(), lr=config.CRITIC_LR)
         
-        # Initialize replay buffer
-        self.replay_buffer = ReplayBuffer(
-            config.BUFFER_SIZE if config else 1000000,
-            self.batch_size
-        )
-        
-        # Initialize noise
+        # Initialize replay buffer and noise
+        self.replay_buffer = ReplayBuffer(config.BUFFER_SIZE, config.BATCH_SIZE)
         self.noise = OUNoise(action_dim)
         
-        self.logger = logging.getLogger(__name__)
+        # Copy initial weights to target networks
+        self.update_target_networks()
         
-        # Device
-        self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-        self.actor.to(self.device)
-        self.actor_target.to(self.device)
-        self.critic.to(self.device)
-        self.critic_target.to(self.device)
+        self.logger = logging.getLogger(__name__)
     
+    def update_target_networks(self) -> None:
+        for target_param, param in zip(self.actor_target.parameters(), self.actor.parameters()):
+            target_param.data.copy_(self.config.TAU * param.data + (1 - self.config.TAU) * target_param.data)
+        for target_param, param in zip(self.critic_target.parameters(), self.critic.parameters()):
+            target_param.data.copy_(self.config.TAU * param.data + (1 - self.config.TAU) * target_param.data)
+            
     def select_action(self, state: np.ndarray, add_noise: bool = True) -> np.ndarray:
-        """Select action using actor network."""
         state = torch.FloatTensor(state).unsqueeze(0).to(self.device)
-        action = self.actor(state).squeeze(0).cpu().detach().numpy()
+        self.actor.eval()
+        with torch.no_grad():
+            action = self.actor(state).cpu().data.numpy()
+        self.actor.train()
+        
         if add_noise:
             action += self.noise.sample()
+            
         return np.clip(action, -1, 1)
     
     def store_experience(
@@ -168,15 +154,12 @@ class DDPGAgent:
         """Store experience in replay buffer."""
         self.replay_buffer.push(state, action, reward, next_state, done)
     
-    def train(self):
-        """Train networks using experience replay."""
-        if len(self.replay_buffer) < self.batch_size:
+    def train(self) -> None:
+        if len(self.replay_buffer) < self.config.BATCH_SIZE:
             return
             
-        # Sample from replay buffer
         states, actions, rewards, next_states, dones = self.replay_buffer.sample()
         
-        # Convert to tensors
         states = torch.FloatTensor(states).to(self.device)
         actions = torch.FloatTensor(actions).to(self.device)
         rewards = torch.FloatTensor(rewards).unsqueeze(1).to(self.device)
@@ -186,10 +169,10 @@ class DDPGAgent:
         # Update critic
         next_actions = self.actor_target(next_states)
         target_q = self.critic_target(next_states, next_actions)
-        target_q = rewards + (1 - dones) * self.gamma * target_q
+        target_q = rewards + (1 - dones) * self.config.GAMMA * target_q
         
         current_q = self.critic(states, actions)
-        critic_loss = F.mse_loss(current_q, target_q.detach())
+        critic_loss = F.mse_loss(current_q, target_q)
         
         self.critic_optimizer.zero_grad()
         critic_loss.backward()
@@ -203,18 +186,9 @@ class DDPGAgent:
         self.actor_optimizer.step()
         
         # Update target networks
-        self._update_target_networks()
+        self.update_target_networks()
     
-    def _update_target_networks(self):
-        """Update target networks using soft update."""
-        for target_param, param in zip(self.actor_target.parameters(), self.actor.parameters()):
-            target_param.data.copy_(self.tau * param.data + (1 - self.tau) * target_param.data)
-            
-        for target_param, param in zip(self.critic_target.parameters(), self.critic.parameters()):
-            target_param.data.copy_(self.tau * param.data + (1 - self.tau) * target_param.data)
-    
-    def save_models(self, path: str):
-        """Save models to path."""
+    def save_models(self, path: str) -> None:
         torch.save({
             'actor_state_dict': self.actor.state_dict(),
             'critic_state_dict': self.critic.state_dict(),
@@ -223,13 +197,11 @@ class DDPGAgent:
         }, path)
         self.logger.info(f"Modeller kaydedildi: {path}")
     
-    def load_models(self, path: str):
-        """Load models from path."""
+    def load_models(self, path: str) -> None:
         checkpoint = torch.load(path)
         self.actor.load_state_dict(checkpoint['actor_state_dict'])
         self.critic.load_state_dict(checkpoint['critic_state_dict'])
         self.actor_optimizer.load_state_dict(checkpoint['actor_optimizer_state_dict'])
         self.critic_optimizer.load_state_dict(checkpoint['critic_optimizer_state_dict'])
-        self.actor_target.load_state_dict(self.actor.state_dict())
-        self.critic_target.load_state_dict(self.critic.state_dict())
+        self.update_target_networks()
         self.logger.info(f"Modeller yüklendi: {path}") 

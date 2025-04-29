@@ -1,0 +1,3 @@
+2025-04-29 14:17:45,291 - utils.utils - INFO - Starting training...
+2025-04-29 14:17:46,117 - utils.utils - INFO - New best model saved at episode 0 with reward: 320.4412
+2025-04-29 14:17:46,142 - utils.utils - INFO - Episode 0 - Training Reward: 320.4412, Validation Reward: 321.7314

@@ -201,7 +201,7 @@ class DataManager:
         # Update daily average consumption
         if len(self.energy_data) > 0:
             self.consumption_stats['daily_avg'] = (
-                (self.consumption_stats['daily_avg'] * (len(self.energy_data) - 1) + consumption)
+                (self.consumption_stats['daily_avg'] * (len(self.energy_data) - 1) + consumption) 
                 / len(self.energy_data)
             )
         

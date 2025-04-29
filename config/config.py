@@ -94,6 +94,9 @@ class Config:
         self.DEFAULT_PRICE_PER_KWH = 0.15  # TL/kWh
         self.PEAK_PRICE_MULTIPLIER = 2.0
         self.PEAK_HOURS = [9, 10, 11, 17, 18, 19, 20]  # Peak saatler
+        self.TARIFF_PERIODS = {
+            'T1': {'start': 7, 'end': 18, 'price': 3.09},  # Gündüz tarifesi
+            'T2': {'start': 18, 'end': 23, 'price': 4.91},  # Puant tarifesi
         
         # Hava durumu parametreleri
         self.MIN_TEMPERATURE = 0  # Celsius
@@ -128,21 +131,63 @@ class Config:
         self.USER_ACTIVITY_PROB = 0.3  # Kullanıcı aktivite olasılığı
         self.USER_ACTIVITY_IMPACT = 0.5  # Kullanıcı aktivitesinin tüketime etkisi
         
+        # Eğitim parametreleri
+        self.MAX_EPISODES = 1000
+        self.EARLY_STOPPING_PATIENCE = 50
+        self.EARLY_STOPPING_MIN_DELTA = 0.01
+        self.SAVE_INTERVAL = 10
+        self.VALIDATION_INTERVAL = 10
+        
+        # Curriculum learning parametreleri
+        self.INITIAL_DIFFICULTY = 0.1
+        self.MAX_DIFFICULTY = 1.0
+        self.DIFFICULTY_STEP = 0.1
+        self.IMPROVEMENT_THRESHOLD = 0.05
+        self.MAX_EPISODES_AT_DIFFICULTY = 50
+        
         # RL parametreleri
         self.GAMMA = 0.99
-        self.TAU = 0.005
-        self.BATCH_SIZE = 64
-        self.BUFFER_SIZE = 100000
+        self.TAU = 0.001
+        self.BATCH_SIZE = 128
+        self.BUFFER_SIZE = 200000
         self.ACTOR_LEARNING_RATE = 1e-4
         self.CRITIC_LEARNING_RATE = 1e-3
-        self.NOISE_STD = 0.1
+        self.NOISE_STD = 0.2
+        self.NOISE_DECAY = 0.995
+        self.UPDATE_EVERY = 1
+        self.WARMUP_STEPS = 1000
         
         # Ödül ağırlıkları
         self.COST_WEIGHT = 1.0
-        self.COMFORT_WEIGHT = 0.5
-        self.EFFICIENCY_WEIGHT = 0.3
-        self.PEAK_PENALTY_WEIGHT = 0.2
+        self.COMFORT_WEIGHT = 0.8
+        self.EFFICIENCY_WEIGHT = 0.5
+        self.PEAK_PENALTY_WEIGHT = 0.3
         self.TASK_COMPLETION_REWARD = 10.0
+        self.STABILITY_BONUS = 0.1
+        
+        # Yeni ödül parametreleri
+        self.STABILITY_WEIGHT = 0.2
+        self.TASK_WEIGHT = 0.3
+        self.BALANCE_WEIGHT = 0.1
+        self.SATISFACTION_WEIGHT = 0.2
+        
+        # Ödül eşikleri
+        self.MIN_STABILITY_VARIANCE = 100.0
+        self.MAX_STABILITY_VARIANCE = 1000.0
+        self.MIN_BALANCE_RATIO = 0.3
+        self.MAX_BALANCE_RATIO = 0.8
+        self.MIN_SATISFACTION_SCORE = 0.4
+        self.MAX_SATISFACTION_SCORE = 0.9
+        
+        # Ödül ölçeklendirme
+        self.REWARD_SCALING = 1.0
+        self.PENALTY_SCALING = 1.0
+        self.BONUS_SCALING = 1.0
+        
+        # Logging ve model kaydetme
+        self.LOG_DIR = 'logs'
+        self.MODEL_DIR = 'models'
+        self.DATA_DIR = 'data'
     
     def get_observation_space_dim(self) -> int:
         """Gözlem uzayının boyutunu döndürür."""
